@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, random, useCurrentFrame} from 'remotion';
-import {DISPLAY} from './lib';
+import {DISPLAY, PIXEL} from './lib';
 
 /**
  * 情节高潮特效（都用「本镜头内的帧号 at」触发，坐标是屏幕坐标）：
@@ -163,7 +163,7 @@ export const Insert: React.FC<{at: number; until: number; img: string; caption?:
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, #2a1e16 0%, #08060a 70%)'}} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', transform: `scale(${(0.85 + inP * 0.15) * zoom}) translateY(-120px)`}}>
         <div style={{position: 'relative', width: 820, height: 820}}>
-          <Img src={img} style={{width: '100%', height: '100%', objectFit: 'contain', filter: `drop-shadow(0 0 40px ${glow}) drop-shadow(0 30px 40px #000)`}} />
+          <Img src={img} style={{width: '100%', height: '100%', objectFit: 'contain', imageRendering: PIXEL ? 'pixelated' : undefined, filter: PIXEL ? undefined : `drop-shadow(0 0 40px ${glow}) drop-shadow(0 30px 40px #000)`}} />
           <div
             style={{
               position: 'absolute',

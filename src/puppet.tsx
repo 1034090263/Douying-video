@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
-import {DISPLAY, SCENE_STARTS, SceneData, TIMELINE, beatPulse, cueFrame, prog} from './lib';
+import {DISPLAY, PIXEL, PX, SCENE_STARTS, SceneData, TIMELINE, beatPulse, cueFrame, prog, snap} from './lib';
 import {Sfx} from './ui';
 import {MeshPuppet, meshRig} from './mesh';
 import {actorBody} from './acting';
@@ -46,7 +46,9 @@ type Light = {x: number; y: number; color?: string};
 type SeqAction = {frames: string[]; keys: number[]; w: number; h: number; ax: number; ay: number; unit: number; loop: boolean};
 const SEQS = ((TIMELINE as unknown as {seqs?: Record<string, Record<string, SeqAction>>}).seqs ?? {}) as Record<string, Record<string, SeqAction>>;
 const CAST = ((TIMELINE.theme as {cast?: Record<string, {height?: number}>} | undefined)?.cast ?? {}) as Record<string, {height?: number}>;
-const HOLD = 2; // 一拍二：每张画稿停 2 帧
+const HOLD = PIXEL ? 4 : 2; // 一拍二：每张画稿停 2 帧；像素风一拍四（7.5 张/秒，老游戏的节奏）
+/** 像素风：图片放大时保持硬边 */
+const PXR: React.CSSProperties = PIXEL ? {imageRendering: 'pixelated'} : {};
 
 /** 人物在某一帧的状态（位置、朝向、姿势），镜头跟拍和特效定位都用它 */
 const actorState = (scene: SceneData, ac: Actor, frame: number, ground: number, person = 560) => {
@@ -125,15 +127,21 @@ const SeqActorView: React.FC<{scene: SceneData; ac: Actor; ground: number; perso
   const dir = st.x > light.x ? 1 : -1;
   const len = Math.min(0.7, Math.max(0.2, 260 / Math.max(80, ground - light.y)));
   const skew = dir * Math.min(50, Math.abs(st.x - light.x) / 12 + 16);
-  const look = ac.silhouette ? 'brightness(0.06) drop-shadow(0 0 3px rgba(255,170,110,0.55))' : `${tint} drop-shadow(${(light.x > st.x ? 1 : -1) * 3}px -1px 1px rgba(255,205,150,0.28))`;
+  const look = ac.silhouette ? (PIXEL ? 'brightness(0.06)' : 'brightness(0.06) drop-shadow(0 0 3px rgba(255,170,110,0.55))') : PIXEL ? tint : `${tint} drop-shadow(${(light.x > st.x ? 1 : -1) * 3}px -1px 1px rgba(255,205,150,0.28))`;
+  const ax = snap(st.x);
+  const ay = snap(st.y);
   return (
-    <div style={{position: 'absolute', left: 0, top: 0, opacity: st.alpha}}>
-      <div style={{position: 'absolute', left: st.x - st.h * 0.2, top: ground - st.h * 0.025, width: st.h * 0.4, height: st.h * 0.06, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%)'}} />
-      <div style={{position: 'absolute', left: st.x, top: ground, transform: `skewX(${skew}deg) scale(${st.facing}, ${-len})`, transformOrigin: '0 0', opacity: 0.3, filter: 'brightness(0) blur(4px)'}}>
-        <Img src={src_} style={box} />
+    <div style={{position: 'absolute', left: 0, top: 0, opacity: PIXEL ? (st.alpha < 0.5 ? 0 : 1) : st.alpha}}>
+      {PIXEL ? (
+        <div style={{position: 'absolute', left: snap(ax - st.h * 0.18), top: snap(ground - PX * 2), width: snap(st.h * 0.36), height: PX * 4, background: 'rgba(0,0,0,0.4)'}} />
+      ) : (
+        <div style={{position: 'absolute', left: st.x - st.h * 0.2, top: ground - st.h * 0.025, width: st.h * 0.4, height: st.h * 0.06, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%)'}} />
+      )}
+      <div style={{position: 'absolute', left: ax, top: ground, transform: `skewX(${skew}deg) scale(${st.facing}, ${-len})`, transformOrigin: '0 0', opacity: PIXEL ? 0.25 : 0.3, filter: PIXEL ? 'brightness(0)' : 'brightness(0) blur(4px)'}}>
+        <Img src={src_} style={{...box, ...PXR}} />
       </div>
-      <div style={{position: 'absolute', left: st.x, top: st.y, transform: `rotate(${st.rot}deg) scaleX(${st.facing})`, transformOrigin: '0 0', filter: look}}>
-        <Img src={src_} style={box} />
+      <div style={{position: 'absolute', left: ax, top: ay, transform: `rotate(${st.rot}deg) scaleX(${st.facing})`, transformOrigin: '0 0', filter: look}}>
+        <Img src={src_} style={{...box, ...PXR}} />
       </div>
     </div>
   );
@@ -171,6 +179,7 @@ type Sprite = {img: string; x: number; y: number; h: number; z: number; flip?: b
 
 /** 景深：远处偏雾、偏灰；近处放大、虚化、压暗（像镜头前的遮挡物） */
 const depthLook = (z: number) => {
+  if (PIXEL) return z > 1.12 ? `brightness(${0.6 - Math.min(1, (z - 1.12) / 0.5) * 0.2})` : 'none';
   if (z > 1.12) {
     const k = Math.min(1, (z - 1.12) / 0.5);
     return `blur(${2 + k * 9}px) brightness(${0.62 - k * 0.22}) saturate(0.85)`;
@@ -211,6 +220,7 @@ const SpriteView: React.FC<{scene: SceneData; s: Sprite}> = ({scene, s}) => {
         transform: `translateX(-50%) scaleX(${s.flip ? -1 : 1}) scaleY(${flap}) rotate(${sway}deg)`,
         filter: depthLook(s.z),
         opacity: s.enter ? prog(frame, at, 10) : 1,
+        ...PXR,
       }}
     />
   );
@@ -261,11 +271,10 @@ const Motes: React.FC<{light: Light}> = ({light}) => {
               top: random(`my${i}`) * 1500 + 200 + Math.cos(frame / (50 + i) + i) * 40 - frame * 0.15,
               width: size,
               height: size,
-              borderRadius: '50%',
-              background: light.color ?? '#ffe3b8',
+              ...(PIXEL
+                ? {width: near ? PX * 2 : PX, height: near ? PX * 2 : PX, background: '#ffe3b8', left: snap(((random(`mx${i}`) * 1200 + frame * (near ? 1.4 : 0.35)) % 1200) - 60), top: snap(random(`my${i}`) * 1500 + 200 - frame * 0.15)}
+                : {borderRadius: '50%', background: light.color ?? '#ffe3b8', filter: near ? 'blur(5px)' : 'blur(0.6px)', boxShadow: '0 0 8px #fff3d8'}),
               opacity: (near ? 0.18 : 0.3) + 0.3 * Math.abs(Math.sin(frame / 30 + i)),
-              filter: near ? 'blur(5px)' : 'blur(0.6px)',
-              boxShadow: '0 0 8px #fff3d8',
             }}
           />
         );
@@ -378,7 +387,12 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
   sc *= 1 + hitK * 0.07 + beatPulse(gf) * 0.006 + pulse * 0.025;
   cx += noise(frame, 1.3) * 5 + shake;
   cy += noise(frame, 4.1) * 3.5;
-  const rot = cr + noise(frame, 7.7) * 0.12;
+  if (PIXEL) {
+    cx = snap(cx);
+    cy = snap(cy);
+    cr = 0; // 像素画旋转会走样：不做荷兰角
+  }
+  const rot = PIXEL ? 0 : cr + noise(frame, 7.7) * 0.12;
   /** 深度 z 的图层变换：越近的层随镜头移动、缩放得越多 */
   const at = (z: number): React.CSSProperties => ({
     transform: `translate(${cx * z}px, ${cy * z}px) scale(${1 + (sc - 1) * z}) rotate(${rot * z}deg)`,
@@ -407,7 +421,7 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
     return (
       <AbsoluteFill style={at(z)}>
         <div style={{...bgStyle, WebkitMaskImage: m, maskImage: m, WebkitMaskSize: '100% 100%', maskSize: '100% 100%'}}>
-          <Img src={src(d.bg)} style={{width: '100%', height: '100%'}} />
+          <Img src={src(d.bg)} style={{width: '100%', height: '100%', ...PXR}} />
         </div>
       </AbsoluteFill>
     );
@@ -449,7 +463,7 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
         <AbsoluteFill style={{filter: tint}}>
           {/* 远景：轻微虚化 */}
           <AbsoluteFill style={at(0.45)}>
-            <Img src={src(d.bg)} style={{...bgStyle, filter: 'blur(1.2px) saturate(0.9)'}} />
+            <Img src={src(d.bg)} style={{...bgStyle, filter: PIXEL ? undefined : 'blur(1.2px) saturate(0.9)', ...PXR}} />
           </AbsoluteFill>
           {masked('_m1', 0.75)}
           {masked('_m2', 1.0)}
@@ -458,7 +472,7 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
               <SpriteView scene={scene} s={q} />
             </AbsoluteFill>
           ))}
-          {fx.includes('fog') && (
+          {fx.includes('fog') && !PIXEL && (
             <AbsoluteFill style={at(0.9)}>
               <GroundFog y={ground} />
             </AbsoluteFill>
@@ -497,7 +511,7 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
             ),
           )}
         {/* 氛围 */}
-        {fx.includes('rays') && <Rays light={light} strength={0.85 * (1 - dim)} />}
+        {fx.includes('rays') && !PIXEL && <Rays light={light} strength={0.85 * (1 - dim)} />}
         {fx.includes('dust') && <Motes light={light} />}
         <AbsoluteFill style={{background: grade.color, mixBlendMode: 'soft-light', opacity: grade.amount ?? 0.14}} />
         <AbsoluteFill
@@ -523,7 +537,7 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
             </svg>
           );
         })}
-        <Grain />
+        {!PIXEL && <Grain />}
         <AbsoluteFill style={{boxShadow: 'inset 0 0 260px 60px rgba(0,0,0,0.75)'}} />
         <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.42) 78%, rgba(0,0,0,0.72) 100%)'}} />
       </AbsoluteFill>
@@ -552,7 +566,7 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
             textAlign: 'center',
             fontFamily: DISPLAY,
             fontWeight: 900,
-            fontSize: 170,
+            fontSize: PIXEL ? 144 : 170,
             color: '#f4ede2',
             letterSpacing: 34,
             paddingLeft: 34,

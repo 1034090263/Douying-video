@@ -24,6 +24,7 @@ export type Theme = {
   keywords?: string[]; // 字幕里额外高亮的关键词
   wall?: {tag: string; year: string; team: string; region: string}[]; // 冠军墙数据
   transition?: 'zoom' | 'fade'; // 转场：放大模糊+闪光（默认）/ 淡入淡出（叙事类）
+  pixel?: boolean; // 像素风：像素字体、图片硬边放大、去掉模糊和柔光、镜头按像素格移动
 };
 
 export type Sticker = {text: string; cue?: string; x?: number; y?: number; rot?: number; color?: string};
@@ -52,9 +53,15 @@ const DEFAULT_COLORS = {
 };
 export const C = {...DEFAULT_COLORS, ...THEME.colors};
 const SERIF_STACK = '"Noto Serif CJK SC", "Noto Serif CJK TC", serif';
-export const SANS = '"Noto Sans CJK SC", "Noto Sans CJK TC", sans-serif';
+/** 像素风：一个像素 = 4 个屏幕像素；字体用 Fusion Pixel 12px（OFL，public/fonts） */
+export const PIXEL = !!THEME.pixel;
+export const PX = 4;
+export const PIXEL_FONT = '"Fusion Pixel 12px", "Noto Sans CJK SC", sans-serif';
+export const SANS = PIXEL ? PIXEL_FONT : '"Noto Sans CJK SC", "Noto Sans CJK TC", sans-serif';
 /** 画面文字字体（主题可切换宋体/黑体）；字幕固定用 SANS */
-export const DISPLAY = THEME.font === 'sans' ? SANS : SERIF_STACK;
+export const DISPLAY = PIXEL ? PIXEL_FONT : THEME.font === 'sans' ? SANS : SERIF_STACK;
+/** 像素风下把数值对齐到像素格 */
+export const snap = (v: number) => (PIXEL ? Math.round(v / PX) * PX : v);
 
 // 竖屏安全区：顶部留给抖音标签栏，底部/右侧留给标题和按钮
 export const LAYOUT = {contentTop: 380, contentHeight: 900, subtitleTop: 1330};

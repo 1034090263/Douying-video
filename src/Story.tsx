@@ -1,8 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Html5Audio, Img, Series, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {C, DISPLAY, FPS, SCENE_STARTS, THEME, TIMELINE} from './lib';
+import {C, DISPLAY, FPS, PIXEL, SCENE_STARTS, THEME, TIMELINE} from './lib';
 import {SCENES} from './scenes';
-import {Background, Flash, Header, SceneImage, Seal, Sfx, Stickers, Subtitles} from './ui';
+import {Background, Flash, Header, PixelFont, SceneImage, Seal, Sfx, Stickers, Subtitles} from './ui';
 
 const END = TIMELINE.scenes.reduce((a, s) => a + s.durationInFrames, 0);
 const IN = 9;
@@ -48,8 +48,14 @@ const SceneFrame: React.FC<{scene: (typeof TIMELINE.scenes)[number]; index: numb
   const outLen = TR_LEN[outTr][0];
   const inK = inLen ? interpolate(frame, [0, inLen], [0, 1], clamp) : 1;
   const outK = outLen ? interpolate(frame, [dur - outLen, dur], [1, 0], clamp) : 1;
-  const a = trStyle(inTr, inK, false);
-  const b = trStyle(outTr, outK, true);
+  // 像素风：转场不做模糊，透明度分 4 档（老游戏的淡入淡出）
+  const q = (k: number) => (PIXEL ? Math.round(k * 4) / 4 : k);
+  const a = trStyle(inTr, q(inK), false);
+  const b = trStyle(outTr, q(outK), true);
+  if (PIXEL) {
+    a.filter = undefined;
+    b.filter = undefined;
+  }
   const legacyPush = inTr === 'legacy' ? 1 + 0.035 * (frame / dur) : 1;
   const Template = SCENES[scene.type];
   if (!Template) throw new Error(`未知场景类型: ${scene.type}`);
@@ -82,6 +88,7 @@ const Wipe: React.FC<{at: number}> = ({at}) => {
 
 export const Story: React.FC = () => (
   <AbsoluteFill style={{background: C.bg}}>
+    <PixelFont />
     <Background />
     <Series>
       {TIMELINE.scenes.map((s, i) => (
@@ -115,6 +122,7 @@ export const Cover: React.FC = () => {
   const cv = TIMELINE.cover ?? {};
   return (
     <AbsoluteFill style={{background: C.bg}}>
+      <PixelFont />
       <Background />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', gap: 30}}>
         <Seal text={cv.seal ?? THEME.seal ?? '史'} size={130} />

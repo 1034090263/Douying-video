@@ -1,0 +1,20 @@
+{
+  "style": "16-bit retro pixel art in the style of a 1990s SNES adventure game, clean large square pixels, flat colors, limited palette, crisp dark outlines, simple pixel shading, dithering, no gradients, no blur, no anti-aliasing, melancholic mood, 1970s Osaka Japan, no text, no letters, no watermark",
+  "characters": {},
+  "backgrounds": {
+    "ruins_front": "side-scrolling game scene: an abandoned unfinished two-story concrete building in a 1970s Osaka back street at dusk, a dark open entrance in the middle, empty black window holes, rusty steel bars on the roof, a strip of yellow tape across the entrance, a wide flat dirt and asphalt ground strip across the bottom third where characters walk, purple and orange dusk sky with crows far away, utility poles and wires",
+    "ruins_side": "side-scrolling game background with no people and no characters: the side wall of an abandoned unfinished concrete building at dusk, a large square galvanized ventilation duct runs horizontally along the bottom of the wall and enters the building, piles of rubble and wooden planks at the edges, weeds, an empty wide flat ground strip across the bottom third, orange dusk light, nobody in the scene",
+    "ruins_room": "side-scrolling game scene: inside an empty unfinished concrete room, a large window hole on the right with warm orange dusk light streaming in as long pixel light shafts, a square ventilation duct opening low on the left wall, rubble and old newspapers on the floor, a wide flat floor across the bottom third, deep blue shadows"
+  },
+  "props": {
+    "fg_weeds": "a wide clump of tall dry wild grass and weeds, side view",
+    "fg_rubble": "a pile of broken grey concrete chunks with bent rusty rebar",
+    "fg_fence": "a long section of old rusty corrugated metal construction fence, wide horizontal",
+    "fg_drum": "a rusty old metal oil drum",
+    "fg_planks": "a messy stack of old wooden planks leaning on each other",
+    "fg_pillar": "a rough unfinished grey concrete pillar with rusty rebar on top, tall vertical",
+    "fg_crow": "a black crow flying with wings spread, side view",
+    "money": "a thick stack of Japanese 10000 yen banknotes tied with a paper band"
+  },
+  "prop_style": "single object, centered, plain flat light gray background, no shadow, no text"
+}

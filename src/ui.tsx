@@ -1,6 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Html5Audio, Img, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, DISPLAY, FPS, LAYOUT, SANS, SceneData, Sticker, THEME, beatPulse, cueFrame, energyAt, prog} from './lib';
+import {AbsoluteFill, Html5Audio, Img, Sequence, continueRender, delayRender, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {C, DISPLAY, FPS, LAYOUT, SANS, SceneData, Sticker, THEME, beatPulse, cueFrame, energyAt, prog, PIXEL, PX} from './lib';
 
 /** 在第 at 帧播放 public/sfx/<name>.wav */
 export const Sfx: React.FC<{at: number; name: string; volume?: number}> = ({at, name, volume = 1}) => (
@@ -356,6 +356,25 @@ const KEYWORDS = (THEME.keywords ?? []).map(escapeRe);
 const HIGHLIGHT = new RegExp(`(前?\\d+年|[\\d一二三四五六七八九十两百千万]+[万年世冠届个]${KEYWORDS.map((k) => '|' + k).join('')})`, 'g');
 
 /** 抖音风字幕：整句出现（轻微淡入上移），关键词金色 */
+/** 像素字的 4px 硬边黑框（8 个方向） */
+export const PIXEL_OUTLINE = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([x, y]) => `${x * PX}px ${y * PX}px 0 #000`).join(', ');
+
+/** 像素字体：从 public/fonts 加载，加载完才开始渲染 */
+export const PixelFont: React.FC = () => {
+  const [h] = React.useState(() => (PIXEL ? delayRender('pixel font') : null));
+  React.useEffect(() => {
+    if (h === null) return;
+    const f = new FontFace('Fusion Pixel 12px', `url(${staticFile('fonts/fusion-pixel-12px.woff2')})`);
+    f.load()
+      .then((ff) => {
+        document.fonts.add(ff);
+        continueRender(h);
+      })
+      .catch(() => continueRender(h));
+  }, [h]);
+  return null;
+};
+
 export const Subtitles: React.FC<{scene: SceneData}> = ({scene}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
@@ -373,16 +392,20 @@ export const Subtitles: React.FC<{scene: SceneData}> = ({scene}) => {
         right: 80,
         textAlign: 'center',
         fontFamily: SANS,
-        fontWeight: 900,
-        fontSize: cur.text.length > 10 ? 56 : 62,
-        lineHeight: 1.45,
-        letterSpacing: 3,
-        color: '#fff',
-        WebkitTextStroke: '7px #000',
-        paintOrder: 'stroke fill',
-        textShadow: '0 4px 12px #000c',
-        opacity: p,
-        transform: `translateY(${(1 - p) * 10}px)`,
+        ...(PIXEL
+          ? {fontWeight: 400, fontSize: 60, lineHeight: 1.4, letterSpacing: 0, color: '#fff', textShadow: PIXEL_OUTLINE, opacity: p < 0.5 ? 0 : 1}
+          : {
+              fontWeight: 900,
+              fontSize: cur.text.length > 10 ? 56 : 62,
+              lineHeight: 1.45,
+              letterSpacing: 3,
+              color: '#fff',
+              WebkitTextStroke: '7px #000',
+              paintOrder: 'stroke fill',
+              textShadow: '0 4px 12px #000c',
+              opacity: p,
+              transform: `translateY(${(1 - p) * 10}px)`,
+            }),
       }}
     >
       {parts.map((part, i) =>
