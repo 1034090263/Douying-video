@@ -20,6 +20,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 GRID = 4  # 1 个像素 = 4 个屏幕像素
+EXTRA = __import__("os").environ.get("PIXEL_EXTRA", "")  # 额外要求（比如改衣服）
 ADULT = 100  # 成年人身高（像素）：画面上 400px，和背景同样 4px 一格
 
 REDRAW = (
@@ -109,7 +110,7 @@ def do_seq(folder: Path, src_set: str, cid: str, height: float, actions):
     out_dir.mkdir(exist_ok=True)
     meta_f = out_dir / "seq.json"
     meta = json.loads(meta_f.read_text()) if meta_f.exists() else {}
-    gen = Gen()
+    gen = None
     native = ADULT * height
     frames = {}
     for act in actions:
@@ -118,10 +119,15 @@ def do_seq(folder: Path, src_set: str, cid: str, height: float, actions):
         raws = []
         for ki in m["keys"]:
             fr = Image.open(src_dir / act / m["frames"][ki]).convert("RGBA")
+            cached = out_dir / "_raw" / act / f"{ki:03d}.png"
+            if cached.exists():  # 已经重画过：直接用（只重新对齐网格、重算调色板）
+                raws.append(Image.open(cached).convert("RGBA"))
+                continue
             W, H = (fr.width + 15) // 16 * 16, (fr.height + 15) // 16 * 16
             base = Image.new("RGB", (W, H), (217, 218, 220))
             base.paste(fr, (0, 0), fr)
-            im = gen.image(REDRAW, (W, H), 1, refs=[base]).convert("RGB").resize((W, H))
+            gen = gen or Gen()
+            im = gen.image(REDRAW + (" " + EXTRA if EXTRA else ""), (W, H), 1, refs=[base]).convert("RGB").resize((W, H))
             a, _ = alpha_of(im)
             rgba = np.dstack([np.asarray(im), (a * 255).astype(np.uint8)])
             raws.append(Image.fromarray(rgba).crop((0, 0, fr.width, fr.height)))

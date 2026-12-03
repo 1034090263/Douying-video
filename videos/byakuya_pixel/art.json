@@ -4,7 +4,16 @@
   "backgrounds": {
     "ruins_front": "side-scrolling game scene: an abandoned unfinished two-story concrete building in a 1970s Osaka back street at dusk, a dark open entrance in the middle, empty black window holes, rusty steel bars on the roof, a strip of yellow tape across the entrance, a wide flat dirt and asphalt ground strip across the bottom third where characters walk, purple and orange dusk sky with crows far away, utility poles and wires",
     "ruins_side": "side-scrolling game background with no people and no characters: the side wall of an abandoned unfinished concrete building at dusk, a large square galvanized ventilation duct runs horizontally along the bottom of the wall and enters the building, piles of rubble and wooden planks at the edges, weeds, an empty wide flat ground strip across the bottom third, orange dusk light, nobody in the scene",
-    "ruins_room": "side-scrolling game scene: inside an empty unfinished concrete room, a large window hole on the right with warm orange dusk light streaming in as long pixel light shafts, a square ventilation duct opening low on the left wall, rubble and old newspapers on the floor, a wide flat floor across the bottom third, deep blue shadows"
+    "ruins_room": "side-scrolling game scene: inside an empty unfinished concrete room, a large window hole on the right with warm orange dusk light streaming in as long pixel light shafts, a square ventilation duct opening low on the left wall, rubble and old newspapers on the floor, a wide flat floor across the bottom third, deep blue shadows",
+    "boutique": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, inside an upscale fashion boutique in Osaka on Christmas night 1992, a wide staircase in the center rising to a second-floor landing, garlands and warm fairy lights on the handrails, glossy marble floor, glass windows with cold blue night and snow outside",
+    "pawnshop": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, inside a small old 1970s Japanese pawnshop at night, a wooden counter with a glass display case, shelves with watches, cameras and boxes behind, a dim hanging lamp, a dark staircase in the back",
+    "apartment": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, inside a small cramped 1970s Japanese apartment room at dusk, worn tatami floor, an old gas stove with a pot, a low table, a small window with cold blue evening light, a sliding paper door on the left, faded wallpaper",
+    "park": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a small empty neighborhood playground at dusk in 1970s Osaka, an old metal swing set with two swings, a sandbox, a single street lamp just turned on, apartment blocks behind, cold blue sky",
+    "neon": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a narrow rainy street in 1970s Osaka at night, small shops with glowing neon signs without readable text, wet asphalt reflecting the lights, a parked delivery truck at the side",
+    "road": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a dark rainy highway at night in 1970s Japan, a small white delivery truck crashed into the concrete wall at the side of the road, its headlights still on, broken glass on the wet asphalt, heavy rain",
+    "police": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a 1970s Japanese police investigation office at night, wooden desks with stacks of files, a desk lamp glowing, a cork board with photos and a map connected by red string, cigarette smoke, a dark window with city lights",
+    "mansion": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a traditional elegant Japanese house with a beautiful garden in daylight, sliding paper doors, a stone lantern, neatly trimmed pine trees, a stepping-stone path across the bottom third, warm soft sunlight",
+    "library": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, inside an old elementary school library in 1970s Japan in the afternoon, tall wooden bookshelves full of books, a big reading table in the middle, warm sunlight through tall windows making long light shafts, dust in the air"
   },
   "props": {
     "fg_weeds": "a wide clump of tall dry wild grass and weeds, side view",
@@ -14,7 +23,16 @@
     "fg_planks": "a messy stack of old wooden planks leaning on each other",
     "fg_pillar": "a rough unfinished grey concrete pillar with rusty rebar on top, tall vertical",
     "fg_crow": "a black crow flying with wings spread, side view",
-    "money": "a thick stack of Japanese 10000 yen banknotes tied with a paper band"
+    "money": "a thick stack of Japanese 10000 yen banknotes tied with a paper band",
+    "fg_xmas_tree": "a tall decorated Christmas tree with warm lights, red and gold ornaments, a star on top",
+    "fg_pole": "an old 1970s Japanese wooden utility pole with a small round street lamp and a transformer, tall and thin",
+    "fg_duct": "a long horizontal square galvanized ventilation duct with a dark open end, dented and rusty",
+    "fg_branch": "a hanging pine tree branch with needles, wide",
+    "fg_bookshelf": "a tall old wooden bookshelf full of colorful books, front view, tall vertical",
+    "scissors": "a pair of small paper-cutting scissors with red plastic handles, slightly open",
+    "lighter": "a luxurious gold rectangular lighter, closed",
+    "papership": "a red paper-cut artwork of a sailing ship on waves, intricate cutout pattern",
+    "pudding": "a small fruit pudding dessert in a clear plastic cup with a red cherry on top"
   },
   "prop_style": "single object, centered, plain flat light gray background, no shadow, no text"
 }
