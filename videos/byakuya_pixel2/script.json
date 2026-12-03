@@ -1,0 +1,1231 @@
+{
+  "title": "白夜行 · 中（像素版）",
+  "theme": {
+    "style": "plain",
+    "seal": "白",
+    "font": "sans",
+    "music": "piano",
+    "bpm": 72,
+    "colors": {
+      "red": "#b3261e",
+      "gold": "#e8e4dc",
+      "highlight": "#a9c8ff"
+    },
+    "keywords": [
+      "雪穗",
+      "亮司",
+      "笹垣",
+      "友彦",
+      "江利子",
+      "奈美江",
+      "高宫",
+      "今枝",
+      "典子",
+      "松浦",
+      "剪刀"
+    ],
+    "images": "byakuya_pixel",
+    "cast": {
+      "yukiho_teen": {
+        "height": 0.93
+      },
+      "ryoji_teen": {
+        "height": 0.98
+      },
+      "kikuchi": {
+        "height": 0.85
+      },
+      "miyako": {
+        "height": 0.88
+      },
+      "eriko": {
+        "height": 0.88
+      },
+      "tomohiko": {
+        "height": 0.97
+      },
+      "yuko": {
+        "height": 0.93
+      },
+      "masaharu": {
+        "height": 1.0
+      },
+      "kazunari": {
+        "height": 1.0
+      },
+      "eriko_adult": {
+        "height": 0.92
+      },
+      "yukiho": {
+        "height": 0.94
+      },
+      "namie": {
+        "height": 0.92
+      },
+      "ryoji": {
+        "height": 1.03
+      },
+      "takamiya": {
+        "height": 1.0
+      },
+      "chizuru": {
+        "height": 0.93
+      }
+    },
+    "pixel": true
+  },
+  "cover": {
+    "seal": "白",
+    "line1": "白夜行",
+    "line2": "白天",
+    "tag": "中（像素版）"
+  },
+  "engine": "index",
+  "indextts": {
+    "home": "~/tts/index-tts",
+    "voice": "voices/narrator.wav",
+    "speed": 1.1,
+    "emo_alpha": 0.65
+  },
+  "pronounce": {
+    "笹垣": "TI4垣"
+  },
+  "scenes": [
+    {
+      "type": "puppet",
+      "intensity": 0.45,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "1977年，雪穗上了中学。她成绩好，长得美，待人温柔，几乎所有人都喜欢她。可奇怪的是，挡在她路上的人，总会一个接一个地出事。",
+      "data": {
+        "bg": "bg_school.png",
+        "ground": 1500,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "camera": {
+          "from": [
+            1.08,
+            0,
+            0
+          ],
+          "to": [
+            1.0,
+            0,
+            0
+          ]
+        },
+        "actors": [
+          {
+            "who": "yukiho_teen",
+            "x": 1200,
+            "steps": [
+              {
+                "cue": "1977年",
+                "walk": 620,
+                "dur": 150
+              }
+            ]
+          }
+        ],
+        "title": {
+          "cue": "1977年",
+          "text": "白天",
+          "sub": "白夜行 · 中",
+          "out": "几乎所有人"
+        },
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "亮司也上了中学。同学菊池文彦从秋吉雄一那里借来一张照片：亮司的母亲弥生子，和店员松浦，一起从宾馆里走出来。",
+      "data": {
+        "bg": "bg_rooftop.png",
+        "ground": 1560,
+        "person": 480,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "ryoji_teen",
+            "x": 380
+          },
+          {
+            "who": "kikuchi",
+            "x": 660,
+            "facing": -1
+          }
+        ],
+        "inserts": [
+          {
+            "cue": "一张照片",
+            "until": "走出来",
+            "img": "prop_photo.png"
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_fg_crow.png",
+            "x": 1250,
+            "y": 420,
+            "h": 80,
+            "z": 0.6,
+            "fly": [
+              -200,
+              300
+            ]
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "菊池把照片拿给亮司看。没过多久，这张照片就不见了。",
+      "data": {
+        "bg": "bg_rooftop.png",
+        "ground": 1560,
+        "person": 480,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "cam": [
+          {
+            "t": 0,
+            "cut": true,
+            "look": {
+              "x": 520,
+              "y": 1200,
+              "s": 1.05,
+              "at": [
+                540,
+                1050
+              ]
+            }
+          },
+          {
+            "cue": "不见了",
+            "cut": true,
+            "look": {
+              "who": "ryoji_teen",
+              "part": "head",
+              "s": 2.3,
+              "at": [
+                420,
+                800
+              ]
+            }
+          }
+        ],
+        "actors": [
+          {
+            "who": "ryoji_teen",
+            "x": 380,
+            "steps": [
+              {
+                "cue": "没过多久",
+                "act": "cold"
+              }
+            ]
+          },
+          {
+            "who": "kikuchi",
+            "x": 660,
+            "facing": -1
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "这时，雪穗的同学藤村都子到处散布流言：说雪穗其实是穷人家的孩子，母亲死得不明不白。",
+      "data": {
+        "bg": "bg_school.png",
+        "ground": 1500,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "whip",
+        "actors": [
+          {
+            "who": "miyako",
+            "x": 330
+          },
+          {
+            "who": "yukiho_teen",
+            "x": 820,
+            "facing": -1,
+            "y": 1380,
+            "scale": 0.75
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.75,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "不久，都子在学校附近的仓库里遭人袭击。发现她的，正是雪穗和好友川岛江利子。",
+      "data": {
+        "bg": "bg_storage.png",
+        "ground": 1450,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.18,
+          "bright": 0.92
+        },
+        "transition": "cut",
+        "actors": [
+          {
+            "who": "eriko",
+            "x": 380,
+            "enter": "发现她的"
+          },
+          {
+            "who": "yukiho_teen",
+            "x": 560,
+            "enter": "发现她的"
+          }
+        ],
+        "beats": [
+          {
+            "cue": "遭人袭击",
+            "fx": "impact"
+          },
+          {
+            "cue": "遭人袭击",
+            "fx": "focus",
+            "x": 640,
+            "y": 1000
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_fg_weeds.png",
+            "x": 60,
+            "y": 2080,
+            "h": 800,
+            "z": 1.5
+          }
+        ],
+        "dimFrom": 0.2,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "现场留下了菊池的不倒翁钥匙扣，菊池成了嫌疑人。可他拿出一张电影票，说自己当时在看电影，有人替他作证。",
+      "data": {
+        "bg": "bg_storage.png",
+        "ground": 1450,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.18,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "kikuchi",
+            "x": 540
+          }
+        ],
+        "inserts": [
+          {
+            "cue": "钥匙扣",
+            "until": "嫌疑人",
+            "img": "prop_keychain.png"
+          },
+          {
+            "cue": "电影票",
+            "until": "作证",
+            "img": "prop_ticket.png"
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_fg_weeds.png",
+            "x": 60,
+            "y": 2080,
+            "h": 800,
+            "z": 1.5
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "雪穗替都子守住了秘密，两人从此成了好朋友。散布流言的人闭了嘴，雪穗的形象，更加完美了。",
+      "data": {
+        "bg": "bg_school.png",
+        "ground": 1500,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "yukiho_teen",
+            "x": 440
+          },
+          {
+            "who": "miyako",
+            "x": 640,
+            "facing": -1
+          }
+        ],
+        "cam": [
+          {
+            "cue": "更加完美",
+            "look": {
+              "who": "yukiho_teen",
+              "part": "head",
+              "s": 2.2,
+              "at": [
+                460,
+                820
+              ]
+            },
+            "dur": 40
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "1980年，亮司上了高中。他做起见不得光的生意：介绍男学生陪中年女人约会。同学园村友彦，也被他拉了进来。",
+      "data": {
+        "bg": "bg_neon.png",
+        "ground": 1600,
+        "person": 560,
+        "light": {
+          "x": 200,
+          "y": 600
+        },
+        "grade": {
+          "color": "#4a3aa8",
+          "amount": 0.18
+        },
+        "transition": "zoom",
+        "actors": [
+          {
+            "who": "tomohiko",
+            "x": -150,
+            "steps": [
+              {
+                "cue": "1980年",
+                "walk": 560,
+                "dur": 200
+              }
+            ]
+          },
+          {
+            "who": "ryoji_teen",
+            "x": -320,
+            "steps": [
+              {
+                "cue": "1980年",
+                "walk": 400,
+                "dur": 210
+              }
+            ]
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.8,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.2
+      },
+      "narration": "一天，友彦瞒着亮司，私下去见一位叫花冈夕子的客人。在酒店里，夕子突然心脏病发作，死在了房间里。",
+      "data": {
+        "bg": "bg_hotel.png",
+        "ground": 1560,
+        "person": 680,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "wipe",
+        "actors": [
+          {
+            "who": "tomohiko",
+            "x": 300,
+            "steps": [
+              {
+                "cue": "心脏病",
+                "act": "shock"
+              }
+            ]
+          },
+          {
+            "who": "yuko",
+            "x": 700,
+            "facing": -1,
+            "exit": "死在了"
+          }
+        ],
+        "beats": [
+          {
+            "cue": "心脏病",
+            "fx": "impact"
+          },
+          {
+            "cue": "心脏病",
+            "fx": "focus",
+            "who": "tomohiko",
+            "part": "head",
+            "dur": 22
+          }
+        ],
+        "sfx": [
+          {
+            "cue": "心脏病",
+            "name": "stamp",
+            "volume": 0.4
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "警察很快找上门来。可现场留下的痕迹，和友彦的血型对不上；有个女人深夜向客房服务要过洗发精。亮司替友彦摆平了一切。",
+      "data": {
+        "bg": "bg_hotel.png",
+        "ground": 1560,
+        "person": 680,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "camera": {
+          "from": [
+            1.0,
+            0,
+            0
+          ],
+          "to": [
+            1.15,
+            -60,
+            0
+          ]
+        },
+        "dimFrom": 0.3,
+        "fx": [
+          "dust",
+          "flicker"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "从此，友彦死心塌地跟着亮司。两人开了一家公司，叫无限企划，卖起了电脑游戏。",
+      "data": {
+        "bg": "bg_office.png",
+        "ground": 1520,
+        "person": 640,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "tomohiko",
+            "x": 360
+          },
+          {
+            "who": "ryoji_teen",
+            "x": 620,
+            "facing": -1
+          }
+        ],
+        "inserts": [
+          {
+            "cue": "电脑游戏",
+            "until": "电脑游戏",
+            "img": "prop_floppy.png",
+            "caption": "无限企划"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.65,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "大学生中道正晴，在研究室里写了一款游戏。没过多久，市面上就出现了一模一样的盗版。",
+      "data": {
+        "bg": "bg_lab.png",
+        "ground": 1520,
+        "person": 640,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "whip",
+        "actors": [
+          {
+            "who": "masaharu",
+            "x": 420
+          }
+        ],
+        "beats": [
+          {
+            "cue": "盗版",
+            "fx": "impact"
+          },
+          {
+            "cue": "盗版",
+            "fx": "slam",
+            "text": "盗版",
+            "x": 720,
+            "y": 560,
+            "size": 216,
+            "rot": -6,
+            "dur": 40
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "正晴给雪穗当家教。他听说了雪穗母亲当年的死，起了疑心，去找了当年的房东。可雪穗哭着说起往事，他便再也没有追问。",
+      "data": {
+        "bg": "bg_apartment.png",
+        "ground": 1560,
+        "person": 640,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.18,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "masaharu",
+            "x": 300
+          },
+          {
+            "who": "yukiho_teen",
+            "x": 620,
+            "facing": -1
+          }
+        ],
+        "cam": [
+          {
+            "cue": "雪穗哭着",
+            "cut": true,
+            "look": {
+              "who": "yukiho_teen",
+              "part": "head",
+              "s": 2.0,
+              "at": [
+                600,
+                820
+              ]
+            }
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "雪穗上了大学，和江利子一起加入了社交舞社。舞社社长筱冢一成，喜欢上了江利子。",
+      "data": {
+        "bg": "bg_dancehall.png",
+        "ground": 1450,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "iris",
+        "actors": [
+          {
+            "who": "kazunari",
+            "x": 400
+          },
+          {
+            "who": "eriko_adult",
+            "x": 620,
+            "facing": -1
+          },
+          {
+            "who": "yukiho",
+            "x": 900,
+            "facing": -1,
+            "y": 1360,
+            "scale": 0.8
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.75,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "可没过多久，江利子遭人袭击。一成的前女友被怀疑买凶，江利子从此和一成断了联系。雪穗一直守在她身边安慰她。",
+      "data": {
+        "bg": "bg_alley.png",
+        "ground": 1400,
+        "person": 420,
+        "light": {
+          "x": 200,
+          "y": 500
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.18,
+          "bright": 0.92
+        },
+        "transition": "cut",
+        "actors": [
+          {
+            "who": "eriko_adult",
+            "x": 600,
+            "facing": -1
+          },
+          {
+            "who": "yukiho",
+            "x": -150,
+            "steps": [
+              {
+                "cue": "雪穗一直",
+                "walk": 400,
+                "dur": 60
+              }
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "cue": "遭人袭击",
+            "fx": "impact"
+          }
+        ],
+        "dimFrom": 0.25,
+        "dim": [
+          {
+            "cue": "雪穗一直",
+            "to": 0.05,
+            "dur": 30
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "同一时期，银行职员西口奈美江在替亮司的公司记账。她偷偷挪用银行的钱，转给自己的情人。",
+      "data": {
+        "bg": "bg_bank.png",
+        "ground": 1450,
+        "person": 480,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "namie",
+            "x": 420
+          }
+        ],
+        "inserts": [
+          {
+            "cue": "挪用",
+            "until": "情人",
+            "img": "prop_bankbook.png"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.7,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.3
+      },
+      "narration": "事情败露后，奈美江逃走了。几天后，她死在名古屋的一家商务酒店里，存折里的巨款，被人用卡取走了。",
+      "data": {
+        "bg": "bg_hotel.png",
+        "ground": 1560,
+        "person": 680,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "flash",
+        "mono": {
+          "from": "死在"
+        },
+        "beats": [
+          {
+            "cue": "死在",
+            "fx": "impact"
+          }
+        ],
+        "dimFrom": 0.2,
+        "dim": [
+          {
+            "cue": "死在",
+            "to": 0.45,
+            "dur": 20
+          }
+        ],
+        "camera": {
+          "from": [
+            1.12,
+            0,
+            0
+          ],
+          "to": [
+            1.0,
+            0,
+            0
+          ]
+        },
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "也是这段时间，亮司和友彦利用磁卡的漏洞，从提款机里取走了大笔现金。奈美江一死，再也没人追究这件事。",
+      "data": {
+        "bg": "bg_bank.png",
+        "ground": 1450,
+        "person": 480,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "actors": [
+          {
+            "who": "tomohiko",
+            "x": 460
+          },
+          {
+            "who": "ryoji",
+            "x": 700
+          }
+        ],
+        "cam": [
+          {
+            "cue": "再也没人",
+            "look": {
+              "who": "ryoji",
+              "part": "head",
+              "s": 2.0,
+              "at": [
+                600,
+                820
+              ]
+            },
+            "dur": 30
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "后来，雪穗要嫁给高宫诚。可婚礼前，高宫爱上了公司里的三泽千都留。",
+      "data": {
+        "bg": "bg_office.png",
+        "ground": 1520,
+        "person": 640,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "whip",
+        "actors": [
+          {
+            "who": "takamiya",
+            "x": 400
+          },
+          {
+            "who": "chizuru",
+            "x": 640,
+            "facing": -1
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.55,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.35
+      },
+      "narration": "他终于下定决心，去找千都留说清楚。可千都留被人引去了别的酒店，两人就这样错过了。",
+      "data": {
+        "bg": "bg_hotel.png",
+        "ground": 1560,
+        "person": 680,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "actors": [
+          {
+            "who": "takamiya",
+            "x": -150,
+            "steps": [
+              {
+                "cue": "他终于",
+                "walk": 500,
+                "dur": 90
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "from": [
+            1.0,
+            0,
+            0
+          ],
+          "to": [
+            1.0,
+            0,
+            0
+          ]
+        },
+        "cam": [
+          {
+            "cue": "错过了",
+            "look": {
+              "x": 540,
+              "y": 1150,
+              "s": 0.95,
+              "at": [
+                540,
+                1000
+              ]
+            },
+            "dur": 60
+          }
+        ],
+        "dim": [
+          {
+            "cue": "错过了",
+            "to": 0.4,
+            "dur": 40
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.45,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "婚礼如期举行。雪穗成了高宫太太。",
+      "data": {
+        "bg": "bg_chapel.png",
+        "ground": 1560,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ffd9a0",
+          "amount": 0.1,
+          "bright": 1.05
+        },
+        "transition": "iris",
+        "actors": [
+          {
+            "who": "yukiho",
+            "x": 440
+          },
+          {
+            "who": "takamiya",
+            "x": 620
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.35
+      },
+      "narration": "白天越亮，影子就越深。没有人看见，这一切的背后，站着同一个人。",
+      "data": {
+        "bg": "bg_alley.png",
+        "ground": 1400,
+        "person": 420,
+        "light": {
+          "x": 200,
+          "y": 500
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.18,
+          "bright": 0.92
+        },
+        "transition": "dip",
+        "hold": 1.2,
+        "actors": [
+          {
+            "who": "ryoji",
+            "x": 540,
+            "silhouette": true
+          }
+        ],
+        "cam": [
+          {
+            "cue": "同一个人",
+            "look": {
+              "who": "ryoji",
+              "part": "head",
+              "s": 2.2,
+              "at": [
+                540,
+                800
+              ]
+            },
+            "dur": 50
+          }
+        ],
+        "dim": [
+          {
+            "cue": "同一个人",
+            "to": 0.85,
+            "dur": 60
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    }
+  ]
+}

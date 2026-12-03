@@ -1,0 +1,1157 @@
+{
+  "title": "白夜行 · 下（像素版）",
+  "theme": {
+    "style": "plain",
+    "seal": "白",
+    "font": "sans",
+    "music": "piano",
+    "bpm": 72,
+    "colors": {
+      "red": "#b3261e",
+      "gold": "#e8e4dc",
+      "highlight": "#a9c8ff"
+    },
+    "keywords": [
+      "雪穗",
+      "亮司",
+      "笹垣",
+      "友彦",
+      "江利子",
+      "奈美江",
+      "高宫",
+      "今枝",
+      "典子",
+      "松浦",
+      "剪刀"
+    ],
+    "images": "byakuya_pixel",
+    "cast": {
+      "sasagaki": {
+        "height": 1.0
+      },
+      "ryoji": {
+        "height": 1.03
+      },
+      "matsuura": {
+        "height": 1.02
+      },
+      "takamiya": {
+        "height": 1.0
+      },
+      "chizuru": {
+        "height": 0.93
+      },
+      "yukiho": {
+        "height": 0.94
+      },
+      "yasuharu": {
+        "height": 1.0
+      },
+      "kazunari": {
+        "height": 1.0
+      },
+      "imaeda": {
+        "height": 1.0
+      },
+      "noriko": {
+        "height": 0.92
+      },
+      "reiko": {
+        "height": 0.92
+      },
+      "mika": {
+        "height": 0.9
+      },
+      "ryoji_santa": {
+        "height": 1.03
+      }
+    },
+    "pixel": true
+  },
+  "cover": {
+    "seal": "白",
+    "line1": "白夜行",
+    "line2": "黑夜",
+    "tag": "下（像素版）"
+  },
+  "engine": "index",
+  "indextts": {
+    "home": "~/tts/index-tts",
+    "voice": "voices/narrator.wav",
+    "speed": 1.1,
+    "emo_alpha": 0.65
+  },
+  "pronounce": {
+    "笹垣": "TI4垣"
+  },
+  "scenes": [
+    {
+      "type": "puppet",
+      "intensity": 0.45,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "又过了很多年。笹垣老了，可那桩旧案，他一天也没有放下。他越来越确定：雪穗和亮司，一个在白天，一个在黑夜，一直在互相守护。",
+      "data": {
+        "bg": "bg_police.png",
+        "ground": 1560,
+        "person": 620,
+        "light": {
+          "x": 860,
+          "y": 700
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.18,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "sasagaki",
+            "x": 760,
+            "steps": [
+              {
+                "cue": "又过了",
+                "act": "smoke"
+              }
+            ]
+          }
+        ],
+        "title": {
+          "cue": "又过了",
+          "text": "黑夜",
+          "sub": "白夜行 · 下",
+          "out": "他越来越"
+        },
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "消失多年的松浦又出现了。他找上亮司，一起做盗版游戏的生意。",
+      "data": {
+        "bg": "bg_office.png",
+        "ground": 1520,
+        "person": 640,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "ryoji",
+            "x": 380
+          },
+          {
+            "who": "matsuura",
+            "x": 640,
+            "facing": -1
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "可没过多久，亮司突然不见了。松浦，也从此下落不明。",
+      "data": {
+        "bg": "bg_alley.png",
+        "ground": 1400,
+        "person": 420,
+        "light": {
+          "x": 200,
+          "y": 500
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.18,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "matsuura",
+            "x": 540,
+            "exit": "下落不明"
+          }
+        ],
+        "dimFrom": 0.2,
+        "dim": [
+          {
+            "cue": "下落不明",
+            "to": 0.5,
+            "dur": 30
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "几年后，高宫和千都留重逢了。他对雪穗的感情越来越淡，两人最终离了婚。",
+      "data": {
+        "bg": "bg_cafe.png",
+        "ground": 1560,
+        "person": 640,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "whip",
+        "actors": [
+          {
+            "who": "takamiya",
+            "x": 380
+          },
+          {
+            "who": "chizuru",
+            "x": 640,
+            "facing": -1
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "离婚后的雪穗，开了自己的服装店，生意越做越大。",
+      "data": {
+        "bg": "bg_boutique.png",
+        "ground": 1440,
+        "person": 380,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3550b0",
+          "amount": 0.12
+        },
+        "transition": "iris",
+        "actors": [
+          {
+            "who": "yukiho",
+            "x": 560
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "大制药公司的董事筱冢康晴，疯狂地追求她。可康晴的亲戚，当年舞社的社长筱冢一成，对雪穗充满了怀疑。",
+      "data": {
+        "bg": "bg_living.png",
+        "ground": 1400,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "yasuharu",
+            "x": 640,
+            "facing": -1
+          },
+          {
+            "who": "kazunari",
+            "x": 330
+          }
+        ],
+        "cam": [
+          {
+            "cue": "筱冢一成",
+            "cut": true,
+            "look": {
+              "who": "kazunari",
+              "part": "head",
+              "s": 2.1,
+              "at": [
+                440,
+                820
+              ]
+            }
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "一成请来私家侦探今枝直巳，调查雪穗的过去。",
+      "data": {
+        "bg": "bg_detective.png",
+        "ground": 1560,
+        "person": 680,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "wipe",
+        "actors": [
+          {
+            "who": "kazunari",
+            "x": 360
+          },
+          {
+            "who": "imaeda",
+            "x": 640,
+            "facing": -1
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.7,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "今枝顺着线索一路查下去：江利子，奈美江，松浦……每一件怪事背后，都有一个叫桐原亮司的男人。",
+      "data": {
+        "bg": "bg_detective.png",
+        "ground": 1560,
+        "person": 680,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "actors": [
+          {
+            "who": "imaeda",
+            "x": 600,
+            "facing": -1
+          }
+        ],
+        "inserts": [
+          {
+            "cue": "江利子",
+            "until": "奈美江",
+            "img": "prop_photo.png"
+          },
+          {
+            "cue": "奈美江",
+            "until": "松浦",
+            "img": "prop_bankbook.png"
+          },
+          {
+            "cue": "松浦",
+            "until": "每一件",
+            "img": "prop_floppy.png"
+          }
+        ],
+        "beats": [
+          {
+            "cue": "桐原亮司",
+            "fx": "impact"
+          },
+          {
+            "cue": "桐原亮司",
+            "fx": "focus",
+            "who": "imaeda",
+            "part": "head",
+            "dur": 24
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "笹垣也找到了今枝。两个人查的，原来是同一个人。",
+      "data": {
+        "bg": "bg_cafe.png",
+        "ground": 1560,
+        "person": 640,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "sasagaki",
+            "x": 380
+          },
+          {
+            "who": "imaeda",
+            "x": 640,
+            "facing": -1
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.8,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.2
+      },
+      "narration": "今枝几乎查清了一切。他打电话给委托人，说晚点细说。可那天晚上回到家后，再也没有人见过他。",
+      "data": {
+        "bg": "bg_apt_night.png",
+        "ground": 1450,
+        "person": 600,
+        "light": {
+          "x": 200,
+          "y": 500
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.18,
+          "bright": 0.92
+        },
+        "transition": "cut",
+        "actors": [
+          {
+            "who": "imaeda",
+            "x": -150,
+            "steps": [
+              {
+                "cue": "可那天晚上",
+                "walk": 480,
+                "dur": 70
+              }
+            ]
+          }
+        ],
+        "pulse": {
+          "from": "可那天晚上",
+          "to": "再也没有"
+        },
+        "dim": [
+          {
+            "cue": "再也没有",
+            "to": 0.92,
+            "dur": 10
+          }
+        ],
+        "fx": [
+          "dust",
+          "flicker"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "医院药剂师栗原典子，有个叫秋吉的男朋友。他让她从医院里拿出了氰化物。",
+      "data": {
+        "bg": "bg_pharmacy.png",
+        "ground": 1500,
+        "person": 620,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "noriko",
+            "x": 560
+          }
+        ],
+        "inserts": [
+          {
+            "cue": "氰化物",
+            "until": "氰化物",
+            "img": "prop_poison.png"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.55,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.35
+      },
+      "narration": "典子陪秋吉去了一趟大阪。就在那两天，雪穗的养母唐泽礼子去世了。",
+      "data": {
+        "bg": "bg_mansion.png",
+        "ground": 1650,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "actors": [
+          {
+            "who": "reiko",
+            "x": 420,
+            "steps": [
+              {
+                "cue": "就在那两天",
+                "walk": 1250,
+                "dur": 120
+              }
+            ],
+            "exit": "去世了"
+          }
+        ],
+        "mono": {
+          "from": "去世了"
+        },
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.75,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "笹垣找到典子，告诉她：那个秋吉，就是桐原亮司。",
+      "data": {
+        "bg": "bg_pharmacy.png",
+        "ground": 1500,
+        "person": 620,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "cut",
+        "actors": [
+          {
+            "who": "sasagaki",
+            "x": 340
+          },
+          {
+            "who": "noriko",
+            "x": 640,
+            "facing": -1
+          }
+        ],
+        "beats": [
+          {
+            "cue": "桐原亮司",
+            "fx": "impact"
+          },
+          {
+            "cue": "桐原亮司",
+            "fx": "focus",
+            "who": "noriko",
+            "part": "head",
+            "dur": 22
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "康晴的女儿美佳，一直讨厌雪穗。",
+      "data": {
+        "bg": "bg_living.png",
+        "ground": 1400,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "yukiho",
+            "x": 330
+          },
+          {
+            "who": "mika",
+            "x": 640,
+            "facing": -1
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.3
+      },
+      "narration": "后来，美佳遭遇了一件可怕的事。雪穗替她保守了秘密，还告诉她，自己小时候也受过同样的伤害。从此，美佳对她言听计从。",
+      "data": {
+        "bg": "bg_living.png",
+        "ground": 1400,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "actors": [
+          {
+            "who": "yukiho",
+            "x": 460
+          },
+          {
+            "who": "mika",
+            "x": 640,
+            "facing": -1
+          }
+        ],
+        "dimFrom": 0.3,
+        "dim": [
+          {
+            "cue": "从此",
+            "to": 0.1,
+            "dur": 30
+          }
+        ],
+        "cam": [
+          {
+            "cue": "言听计从",
+            "look": {
+              "who": "yukiho",
+              "part": "head",
+              "s": 2.2,
+              "at": [
+                460,
+                820
+              ]
+            },
+            "dur": 40
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.65,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "那年十二月，笹垣在一盆仙人掌里，发现了一片太阳镜碎片。他立刻想起：松浦失踪时，总戴着一副绿色镜片的雷朋太阳镜。",
+      "data": {
+        "bg": "bg_living.png",
+        "ground": 1400,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.1
+        },
+        "actors": [
+          {
+            "who": "sasagaki",
+            "x": 760,
+            "facing": -1,
+            "steps": [
+              {
+                "cue": "仙人掌",
+                "act": "crouch"
+              }
+            ]
+          }
+        ],
+        "inserts": [
+          {
+            "cue": "仙人掌",
+            "until": "碎片",
+            "img": "prop_cactus.png"
+          },
+          {
+            "cue": "雷朋",
+            "until": "雷朋",
+            "img": "prop_sunglasses.png"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.8,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.2
+      },
+      "narration": "警方挖出了松浦的尸骨。白骨的指间，还缠着几根头发。",
+      "data": {
+        "bg": "bg_dig.png",
+        "ground": 1600,
+        "person": 450,
+        "light": {
+          "x": 200,
+          "y": 700
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.18,
+          "bright": 0.92
+        },
+        "transition": "flash",
+        "actors": [
+          {
+            "who": "sasagaki",
+            "x": 300
+          }
+        ],
+        "beats": [
+          {
+            "cue": "尸骨",
+            "fx": "impact"
+          }
+        ],
+        "camera": {
+          "from": [
+            1.15,
+            0,
+            40
+          ],
+          "to": [
+            1.0,
+            0,
+            0
+          ]
+        },
+        "sprites": [
+          {
+            "img": "prop_fg_weeds.png",
+            "x": 60,
+            "y": 2080,
+            "h": 800,
+            "z": 1.5
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5,
+        "melancholic": 0.2
+      },
+      "narration": "1992年的圣诞夜，雪穗的新店在大阪开业。门口，一个圣诞老人在发卡片。",
+      "data": {
+        "bg": "bg_boutique.png",
+        "ground": 1440,
+        "person": 380,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3550b0",
+          "amount": 0.15
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "ryoji_santa",
+            "x": 300
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_fg_xmas_tree.png",
+            "x": 1290,
+            "y": 2100,
+            "h": 1360,
+            "z": 1.4
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.8,
+      "emotion": {
+        "calm": 0.3,
+        "afraid": 0.2
+      },
+      "narration": "笹垣认出了他。圣诞老人转身就跑。",
+      "data": {
+        "bg": "bg_boutique.png",
+        "ground": 1440,
+        "person": 380,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3550b0",
+          "amount": 0.15
+        },
+        "transition": "cut",
+        "actors": [
+          {
+            "who": "sasagaki",
+            "x": -100,
+            "steps": [
+              {
+                "cue": "笹垣",
+                "walk": 160,
+                "dur": 30
+              }
+            ]
+          },
+          {
+            "who": "ryoji_santa",
+            "x": 420,
+            "steps": [
+              {
+                "cue": "转身就跑",
+                "walk": 560,
+                "to": 720,
+                "size": 0.62,
+                "dur": 45
+              }
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "cue": "认出了他",
+            "fx": "focus",
+            "who": "ryoji_santa",
+            "part": "head",
+            "dur": 20
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.95,
+      "emotion": {
+        "calm": 0.3,
+        "afraid": 0.25
+      },
+      "narration": "亮司被逼到了楼上，从高处跳了下去，胸口插着一把剪刀。",
+      "data": {
+        "bg": "bg_boutique.png",
+        "ground": 1440,
+        "person": 380,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3550b0",
+          "amount": 0.15
+        },
+        "actors": [
+          {
+            "who": "ryoji",
+            "x": 540,
+            "enter": "跳了下去",
+            "steps": [
+              {
+                "cue": "跳了下去",
+                "act": "lying"
+              }
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "cue": "跳了下去",
+            "fx": "impact"
+          },
+          {
+            "cue": "跳了下去",
+            "fx": "redflash"
+          },
+          {
+            "cue": "剪刀",
+            "fx": "shards",
+            "x": 540,
+            "y": 1400
+          }
+        ],
+        "sfx": [
+          {
+            "cue": "跳了下去",
+            "name": "boom",
+            "volume": 0.6
+          }
+        ],
+        "dimFrom": 0.1,
+        "dim": [
+          {
+            "cue": "剪刀",
+            "to": 0.35,
+            "dur": 30
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.35
+      },
+      "narration": "有人问雪穗，认不认识这个人。她说不认识，转身上楼，一次都没有回头。",
+      "data": {
+        "bg": "bg_boutique.png",
+        "ground": 1440,
+        "person": 380,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3550b0",
+          "amount": 0.15
+        },
+        "actors": [
+          {
+            "who": "ryoji",
+            "x": 540,
+            "steps": [
+              {
+                "cue": "有人问",
+                "act": "lying"
+              }
+            ]
+          },
+          {
+            "who": "yukiho",
+            "x": 560,
+            "silhouette": true,
+            "steps": [
+              {
+                "cue": "转身上楼",
+                "act": "climb",
+                "walk": 560,
+                "to": 720,
+                "size": 0.62,
+                "dur": 150,
+                "after": "climb"
+              }
+            ]
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.45,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.4
+      },
+      "narration": "书里有一句话：我的天空里没有太阳，总是黑夜，但并不暗，因为有东西代替了太阳。那个东西，此刻倒在了楼梯下。",
+      "data": {
+        "bg": "bg_boutique.png",
+        "ground": 1440,
+        "person": 380,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3550b0",
+          "amount": 0.18
+        },
+        "hold": 1.5,
+        "actors": [
+          {
+            "who": "ryoji",
+            "x": 540,
+            "steps": [
+              {
+                "cue": "书里",
+                "act": "lying"
+              }
+            ]
+          }
+        ],
+        "cam": [
+          {
+            "t": 0,
+            "cut": true,
+            "look": {
+              "x": 540,
+              "y": 1380,
+              "s": 1.8,
+              "at": [
+                540,
+                1000
+              ]
+            }
+          },
+          {
+            "cue": "那个东西",
+            "look": {
+              "x": 540,
+              "y": 1200,
+              "s": 1.0,
+              "at": [
+                540,
+                1000
+              ]
+            },
+            "dur": 60
+          }
+        ],
+        "mono": {
+          "from": "那个东西"
+        },
+        "dim": [
+          {
+            "cue": "倒在了",
+            "to": 0.9,
+            "dur": 60
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    }
+  ]
+}

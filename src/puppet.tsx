@@ -576,7 +576,7 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
           }}
         >
           {d.title.text}
-          {d.title.sub && <div style={{fontSize: 56, letterSpacing: 18, marginTop: 10, color: '#e9c9a0'}}>{d.title.sub}</div>}
+          {d.title.sub && <div style={{fontSize: PIXEL ? 48 : 56, letterSpacing: PIXEL ? 8 : 18, marginTop: 10, color: '#f2d9b0'}}>{d.title.sub}</div>}
         </div>
       )}
     </>

@@ -136,6 +136,38 @@
       "poses": {
         "stand": ""
       }
+    },
+    "masaharu": {
+      "prompt": "a 23-year-old Japanese male university graduate student in 1980, neat short hair, thin metal glasses, earnest gentle face, beige knit sweater over a collared shirt, brown trousers"
+    },
+    "kazunari": {
+      "prompt": "a 21-year-old Japanese male university student in 1981, neatly combed hair, sharp intelligent face, navy blazer over a white shirt, gray trousers, confident upright posture"
+    },
+    "eriko_adult": {
+      "ref": "eriko",
+      "prompt": "a 19-year-old female university student in 1981, the same face with short bob hair and round glasses, shy kind expression. Change her clothes: light blue blouse with a cardigan and a long beige skirt"
+    },
+    "takamiya": {
+      "prompt": "a 28-year-old Japanese salaryman in 1985, short neat hair, kind soft face, gray business suit and tie, slim build"
+    },
+    "chizuru": {
+      "prompt": "a 25-year-old Japanese office worker woman in 1985, short layered hair, bright cheerful face, white blouse and navy pencil skirt, small shoulder bag"
+    },
+    "imaeda": {
+      "prompt": "a 40-year-old Japanese private detective in 1991, short messy hair with stubble, sharp tired eyes, beige casual jacket over a dark shirt, jeans"
+    },
+    "yasuharu": {
+      "prompt": "a 45-year-old Japanese company executive in 1991, neatly combed graying hair, rimless glasses, calm dignified face, expensive dark gray three-piece suit"
+    },
+    "noriko": {
+      "prompt": "a 30-year-old Japanese woman pharmacist in 1991, hair tied back, plain lonely face, white pharmacist coat over a simple blouse, flat shoes"
+    },
+    "mika": {
+      "prompt": "a 15-year-old Japanese schoolgirl in 1992, long hair in a ponytail, sullen stubborn face, dark blazer school uniform with a plaid skirt"
+    },
+    "ryoji_santa": {
+      "ref": "ryoji",
+      "prompt": "the same thin man with messy black hair falling over his eyes and a pale gloomy face. Change his clothes: a red Santa Claus costume with white fur trim and a black belt, the Santa hat on his head, the fake white beard pulled down under his chin"
     }
   },
   "backgrounds": {
