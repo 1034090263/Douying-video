@@ -1,0 +1,770 @@
+{
+  "title": "恶意 · 二 动机",
+  "theme": {
+    "style": "plain",
+    "seal": "恶",
+    "font": "sans",
+    "music": "piano",
+    "bpm": 72,
+    "colors": {
+      "red": "#b3261e",
+      "gold": "#e8e4dc",
+      "highlight": "#a9c8ff"
+    },
+    "keywords": [
+      "日高",
+      "野野口",
+      "加贺",
+      "理惠",
+      "初美",
+      "藤尾",
+      "大岛",
+      "录像带",
+      "手记",
+      "影子写手",
+      "恶意",
+      "八重樱"
+    ],
+    "images": "akui",
+    "pixel": true,
+    "header": "intro",
+    "cast": {
+      "nonoguchi": {
+        "height": 0.98
+      },
+      "hidaka": {
+        "height": 1.02
+      },
+      "kaga": {
+        "height": 1.08
+      },
+      "rie": {
+        "height": 0.9
+      },
+      "miyako": {
+        "height": 0.93
+      },
+      "oshima": {
+        "height": 0.97
+      },
+      "hatsumi": {
+        "height": 0.9
+      },
+      "nono_kid": {
+        "height": 0.8
+      },
+      "hidaka_kid": {
+        "height": 0.84
+      },
+      "fujio": {
+        "height": 0.9
+      }
+    }
+  },
+  "cover": {
+    "seal": "恶",
+    "line1": "恶意",
+    "line2": "动机",
+    "tag": "东野圭吾"
+  },
+  "engine": "index",
+  "indextts": {
+    "home": "~/tts/index-tts",
+    "voice": "voices/narrator.wav",
+    "speed": 1.1,
+    "emo_alpha": 0.65
+  },
+  "pronounce": {},
+  "scenes": [
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "凶手已经认罪，却不肯说为什么杀人。接下来警察在他家搜出的东西，让所有人都开始同情他。",
+      "data": {
+        "bg": "bg_apt_search.png",
+        "ground": 1480,
+        "person": 480,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "kaga",
+            "x": 560,
+            "intro": {
+              "name": "加贺恭一郎",
+              "role": "刑警 · 负责这个案子",
+              "cue": "凶手已经认罪"
+            }
+          }
+        ],
+        "title": {
+          "cue": "凶手",
+          "text": "动机",
+          "sub": "恶意 · 二",
+          "out": "接下来"
+        },
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.55,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "警察在野野口家里，搜出了一大堆手写稿。内容和日高出版的小说几乎一模一样。",
+      "data": {
+        "bg": "bg_apt_search.png",
+        "ground": 1480,
+        "person": 480,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "mode": "record",
+        "actors": [
+          {
+            "who": "kaga",
+            "x": 700,
+            "facing": -1,
+            "steps": [
+              {
+                "cue": "警察",
+                "act": "crouch"
+              }
+            ]
+          }
+        ],
+        "spots": [
+          {
+            "cue": "手写稿",
+            "img": "prop_manuscripts.png",
+            "x": 230,
+            "y": 1230,
+            "label": "和日高的小说几乎一样",
+            "until": "一模一样"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "难道日高那些畅销书，其实全是野野口替他写的？",
+      "data": {
+        "bg": "bg_street.png",
+        "ground": 1450,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.08
+        },
+        "spots": [
+          {
+            "cue": "畅销书",
+            "img": "prop_book.png",
+            "x": 500,
+            "y": 1080,
+            "label": "日高的畅销书",
+            "dur": 70
+          }
+        ],
+        "beats": [
+          {
+            "cue": "全是",
+            "fx": "slam",
+            "text": "影子写手？",
+            "x": 540,
+            "y": 560,
+            "size": 168,
+            "rot": -5,
+            "dur": 45
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "日高寄去加拿大的行李被退了回来。妻子理惠打开一看，里面有一把刀，刀柄上全是野野口的指纹。",
+      "data": {
+        "bg": "bg_living.png",
+        "ground": 1500,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "mode": "record",
+        "transition": "whip",
+        "actors": [
+          {
+            "who": "rie",
+            "x": 560,
+            "steps": [
+              {
+                "cue": "理惠打开",
+                "act": "hold"
+              }
+            ],
+            "intro": {
+              "name": "日高理惠",
+              "role": "死者的妻子",
+              "cue": "理惠打开"
+            }
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_fg_moving_boxes.png",
+            "x": 760,
+            "y": 1520,
+            "h": 360,
+            "z": 1.0
+          }
+        ],
+        "spots": [
+          {
+            "cue": "一把刀",
+            "img": "prop_knife.png",
+            "x": 760,
+            "y": 1250,
+            "label": "刀柄上是野野口的指纹",
+            "until": "指纹"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "还有一盘录像带，藏在一本挖空的书里。",
+      "data": {
+        "bg": "bg_living.png",
+        "ground": 1500,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "mode": "record",
+        "actors": [
+          {
+            "who": "rie",
+            "x": 560,
+            "steps": [
+              {
+                "cue": "还有",
+                "act": "hold"
+              }
+            ]
+          }
+        ],
+        "spots": [
+          {
+            "cue": "录像带",
+            "img": "prop_videotape.png",
+            "x": 760,
+            "y": 1250,
+            "label": "藏在书里的录像带",
+            "dur": 90
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.8,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "录像里，是多年前的一个冬夜。一个人拿着刀，偷偷溜进日高家的院子。那个人，就是野野口。",
+      "data": {
+        "bg": "bg_garden.png",
+        "ground": 1500,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#2a3a70",
+          "amount": 0.3,
+          "bright": 0.6,
+          "sat": 0.4
+        },
+        "vhs": true,
+        "actors": [
+          {
+            "who": "nonoguchi",
+            "x": -80,
+            "steps": [
+              {
+                "cue": "一个人拿着刀",
+                "walk": 480,
+                "dur": 90
+              },
+              {
+                "cue": "就是野野口",
+                "act": "hold"
+              }
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "cue": "就是野野口",
+            "fx": "impact"
+          }
+        ],
+        "marks": [
+          {
+            "cue": "就是野野口",
+            "who": "nonoguchi",
+            "part": "head",
+            "r": 90,
+            "text": "野野口"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.55,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "还有日高死去的前妻初美的东西：围裙、项链、照片，还有一张她和野野口一起报名的旅行表。",
+      "data": {
+        "bg": "bg_police.png",
+        "ground": 1500,
+        "person": 680,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "mode": "record",
+        "actors": [
+          {
+            "who": "kaga",
+            "x": 300
+          }
+        ],
+        "spots": [
+          {
+            "cue": "围裙",
+            "img": "prop_apron.png",
+            "x": 700,
+            "y": 1150,
+            "label": "初美的围裙",
+            "until": "项链"
+          },
+          {
+            "cue": "项链",
+            "img": "prop_necklace.png",
+            "x": 700,
+            "y": 1150,
+            "label": "初美的项链",
+            "until": "照片"
+          },
+          {
+            "cue": "照片",
+            "img": "prop_photo.png",
+            "x": 700,
+            "y": 1150,
+            "label": "初美的照片",
+            "until": "旅行表"
+          },
+          {
+            "cue": "旅行表",
+            "img": "prop_newspaper.png",
+            "x": 700,
+            "y": 1150,
+            "label": "两人的旅行申请表",
+            "dur": 60
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.75,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.3
+      },
+      "narration": "初美几年前就死了。她突然冲上马路，被一辆卡车撞死。",
+      "data": {
+        "bg": "bg_road_rain.png",
+        "ground": 1500,
+        "person": 360,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "hatsumi",
+            "x": 300,
+            "silhouette": false,
+            "intro": {
+              "name": "日高初美",
+              "role": "日高的前妻 · 已去世",
+              "cue": "初美"
+            },
+            "steps": [
+              {
+                "cue": "突然冲上",
+                "walk": 620,
+                "dur": 25
+              }
+            ],
+            "exit": "撞死"
+          }
+        ],
+        "beats": [
+          {
+            "cue": "撞死",
+            "fx": "impact"
+          }
+        ],
+        "dim": [
+          {
+            "cue": "撞死",
+            "to": 0.6,
+            "dur": 10
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "这些东西拼出了一个故事：野野口和初美相爱，曾想杀掉日高，却被录了下来。从此，他只能任日高摆布，替他写书。",
+      "data": {
+        "bg": "bg_interrogation.png",
+        "ground": 1500,
+        "person": 700,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "mode": "record",
+        "actors": [
+          {
+            "who": "nonoguchi",
+            "x": 540,
+            "steps": [
+              {
+                "cue": "这些东西",
+                "act": "sit"
+              }
+            ]
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_table.png",
+            "x": 540,
+            "y": 1500,
+            "h": 160,
+            "z": 1.02
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.65,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.3
+      },
+      "narration": "面对这些证据，野野口终于开口了：他承认，日高的书都是他写的。日高抢走了他的书，也抢走了他爱的人。",
+      "data": {
+        "bg": "bg_interrogation.png",
+        "ground": 1500,
+        "person": 700,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "nonoguchi",
+            "x": 280,
+            "steps": [
+              {
+                "cue": "面对",
+                "act": "sit"
+              },
+              {
+                "cue": "终于开口",
+                "act": "write"
+              }
+            ]
+          },
+          {
+            "who": "kaga",
+            "x": 820,
+            "facing": -1
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_table.png",
+            "x": 540,
+            "y": 1500,
+            "h": 160,
+            "z": 1.02
+          }
+        ],
+        "cam": [
+          {
+            "cue": "终于开口",
+            "look": {
+              "who": "nonoguchi",
+              "part": "head",
+              "s": 1.7,
+              "at": [
+                480,
+                860
+              ]
+            },
+            "dur": 30
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.55,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "消息一出，所有人都同情野野口。日高从畅销作家，变成了人人唾骂的小偷。",
+      "data": {
+        "bg": "bg_street.png",
+        "ground": 1450,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.08
+        },
+        "transition": "dip",
+        "spots": [
+          {
+            "cue": "消息一出",
+            "img": "prop_newspaper.png",
+            "x": 540,
+            "y": 1150,
+            "label": "影子写手 · 惊人告白",
+            "until": "小偷"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "案子眼看就要结了。只有加贺，还在一遍遍看那盘录像带。",
+      "data": {
+        "bg": "bg_police.png",
+        "ground": 1500,
+        "person": 680,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "mode": "record",
+        "actors": [
+          {
+            "who": "kaga",
+            "x": 540,
+            "steps": [
+              {
+                "cue": "案子",
+                "act": "sit"
+              },
+              {
+                "cue": "录像带",
+                "act": "think"
+              }
+            ]
+          }
+        ],
+        "cam": [
+          {
+            "cue": "录像带",
+            "look": {
+              "x": 820,
+              "y": 1100,
+              "s": 1.5,
+              "at": [
+                620,
+                900
+              ]
+            },
+            "dur": 30
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.65,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "他越看越觉得：录像里的院子，有个地方不对。",
+      "data": {
+        "bg": "bg_garden.png",
+        "ground": 1500,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#2a3a70",
+          "amount": 0.3,
+          "bright": 0.6,
+          "sat": 0.4
+        },
+        "vhs": true,
+        "marks": [
+          {
+            "cue": "不对",
+            "x": 640,
+            "y": 800,
+            "r": 220,
+            "text": "哪里不对？"
+          }
+        ],
+        "dim": [
+          {
+            "cue": "有个地方",
+            "to": 0.9,
+            "dur": 50
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      },
+      "hold": 1.2
+    }
+  ]
+}

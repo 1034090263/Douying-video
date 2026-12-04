@@ -1,0 +1,35 @@
+{
+  "style": "16-bit retro pixel art in the style of a 1990s SNES adventure game, clean large square pixels, flat colors, limited palette, crisp dark outlines, simple pixel shading, dithering, no gradients, no blur, no anti-aliasing, melancholic mood, 1990s Tokyo suburb Japan, no text, no letters, no watermark",
+  "characters": {},
+  "prop_style": "single object, centered, plain flat light gray background, no shadow, no text",
+  "backgrounds": {
+    "house_night": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a modern two-story Japanese house in a quiet Tokyo suburb at night, one upstairs window and the ground-floor study window glowing warm, a small front garden with a large old double cherry blossom tree, a gate and a street lamp",
+    "study": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a novelist's study at night, a large wooden desk with an old desktop computer and a fax machine, bookshelves full of books, cardboard moving boxes stacked against the wall, a window with a dark garden, a desk lamp glowing",
+    "living": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a bright modern Japanese living room in the afternoon, a sofa, packed cardboard moving boxes, glass doors open to a garden with a large cherry tree, warm light",
+    "garden": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a small Japanese house garden in the afternoon, a lawn, a large old double cherry blossom tree, a wooden fence, a cat's path along the fence",
+    "apt": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a small cluttered writer's apartment in the evening, a low desk covered with manuscript paper and notebooks, a telephone on a small table, a bookshelf, a window with dusk light",
+    "apt_search": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a small apartment being searched by police, open drawers, stacks of manuscript paper and notebooks piled on the floor, cardboard evidence boxes, cold daylight",
+    "interrogation": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a bare police interrogation room, gray walls, a small barred window high up, a single hanging lamp over the middle, cold and silent mood",
+    "police": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a 1990s Tokyo police investigation office at night, desks with files, a whiteboard with photos and notes, a television set on a cart, fluorescent lights",
+    "school": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a 1970s Japanese junior high school corridor at dusk, a row of windows with orange light, wooden floor, classroom sliding doors",
+    "road_rain": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a dark rainy road at night, wet asphalt reflecting street lamps, a crosswalk, heavy rain",
+    "street": "side-scrolling adventure game background with no people and no characters, nobody in the scene, a wide flat floor or ground across the bottom third where characters stand, a busy Tokyo street corner in daytime in the 1990s, a newsstand with stacks of newspapers and magazines, a bookstore window, pedestrians absent"
+  },
+  "props": {
+    "paperweight": "a heavy bronze paperweight on a desk",
+    "phone": "an old 1990s Japanese push-button home telephone",
+    "fax": "an old 1990s office fax machine with a sheet of paper coming out",
+    "manuscripts": "a tall stack of handwritten Japanese manuscript paper sheets and old notebooks tied with string",
+    "knife": "a small folding knife in a clear plastic evidence bag",
+    "videotape": "a black VHS videotape hidden inside a hollowed-out hardcover book",
+    "apron": "a folded floral kitchen apron",
+    "necklace": "a thin gold necklace with a small pendant",
+    "photo": "an old faded photograph of a smiling young woman",
+    "cat": "a small tabby cat sitting, side view",
+    "book": "a hardcover novel with a plain dark cover",
+    "newspaper": "a folded Japanese newspaper with a big black headline and no readable text",
+    "table": "a small plain gray metal table, side view",
+    "fg_moving_boxes": "a stack of cardboard moving boxes",
+    "fg_cherry_branch": "a hanging branch of a double cherry tree with pink blossoms, wide"
+  }
+}

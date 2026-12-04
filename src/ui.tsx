@@ -217,7 +217,9 @@ export const Shine: React.FC<{children: React.ReactNode; at?: number; every?: nu
 /** 顶部常驻栏目头 */
 export const Header: React.FC<{title: string}> = ({title}) => {
   const frame = useCurrentFrame();
-  const p = prog(frame, 0, 20);
+  const intro = (THEME as {header?: string}).header === 'intro';
+  const p = prog(frame, 0, 20) * (intro ? 1 - prog(frame, 90, 16) : 1);
+  if (intro && frame > 110) return null;
   return (
     <div
       style={{
@@ -391,9 +393,9 @@ export const Subtitles: React.FC<{scene: SceneData}> = ({scene}) => {
         left: 80,
         right: 80,
         textAlign: 'center',
-        fontFamily: SANS,
-        ...(PIXEL
-          ? {fontWeight: 400, fontSize: 60, lineHeight: 1.4, letterSpacing: 0, color: '#fff', textShadow: PIXEL_OUTLINE, opacity: p < 0.5 ? 0 : 1}
+        fontFamily: '"Noto Sans CJK SC", "Noto Sans CJK TC", sans-serif',
+        ...(false
+          ? {}
           : {
               fontWeight: 900,
               fontSize: cur.text.length > 10 ? 56 : 62,

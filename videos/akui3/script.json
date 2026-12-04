@@ -1,0 +1,943 @@
+{
+  "title": "恶意 · 三 恶意",
+  "theme": {
+    "style": "plain",
+    "seal": "恶",
+    "font": "sans",
+    "music": "piano",
+    "bpm": 72,
+    "colors": {
+      "red": "#b3261e",
+      "gold": "#e8e4dc",
+      "highlight": "#a9c8ff"
+    },
+    "keywords": [
+      "日高",
+      "野野口",
+      "加贺",
+      "理惠",
+      "初美",
+      "藤尾",
+      "大岛",
+      "录像带",
+      "手记",
+      "影子写手",
+      "恶意",
+      "八重樱"
+    ],
+    "images": "akui",
+    "pixel": true,
+    "header": "intro",
+    "cast": {
+      "nonoguchi": {
+        "height": 0.98
+      },
+      "hidaka": {
+        "height": 1.02
+      },
+      "kaga": {
+        "height": 1.08
+      },
+      "rie": {
+        "height": 0.9
+      },
+      "miyako": {
+        "height": 0.93
+      },
+      "oshima": {
+        "height": 0.97
+      },
+      "hatsumi": {
+        "height": 0.9
+      },
+      "nono_kid": {
+        "height": 0.8
+      },
+      "hidaka_kid": {
+        "height": 0.84
+      },
+      "fujio": {
+        "height": 0.9
+      }
+    }
+  },
+  "cover": {
+    "seal": "恶",
+    "line1": "恶意",
+    "line2": "恶意",
+    "tag": "东野圭吾"
+  },
+  "engine": "index",
+  "indextts": {
+    "home": "~/tts/index-tts",
+    "voice": "voices/narrator.wav",
+    "speed": 1.1,
+    "emo_alpha": 0.65
+  },
+  "pronounce": {},
+  "scenes": [
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "一盘录像带，一张旧照片。就是这两样东西，推翻了整个案子。",
+      "data": {
+        "bg": "bg_garden.png",
+        "ground": 1500,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.08
+        },
+        "title": {
+          "cue": "一盘",
+          "text": "恶意",
+          "sub": "恶意 · 三",
+          "out": "就是这两样"
+        },
+        "marks": [],
+        "fx": [
+          "dust"
+        ],
+        "spots": [
+          {
+            "cue": "一张旧照片",
+            "img": "prop_photo.png",
+            "x": 300,
+            "y": 1400,
+            "label": "日高家院子的旧照片",
+            "until": "推翻了"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.55,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "加贺找来日高家院子多年前的照片，和录像一帧帧对比。录像里的院子，根本不是那个年代的样子。",
+      "data": {
+        "bg": "bg_garden.png",
+        "ground": 1500,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#2a3a70",
+          "amount": 0.3,
+          "bright": 0.6,
+          "sat": 0.4
+        },
+        "mode": "record",
+        "vhs": true,
+        "marks": [
+          {
+            "cue": "根本不是",
+            "x": 650,
+            "y": 800,
+            "r": 240,
+            "text": "对不上"
+          }
+        ],
+        "fx": [
+          "dust"
+        ],
+        "spots": [
+          {
+            "cue": "多年前的照片",
+            "img": "prop_photo.png",
+            "x": 300,
+            "y": 1400,
+            "label": "旧照片",
+            "until": "一帧帧"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.75,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "也就是说，这盘号称多年前拍的录像，其实是最近才拍的。是野野口自己演的。",
+      "data": {
+        "bg": "bg_garden.png",
+        "ground": 1500,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.08
+        },
+        "mode": "record",
+        "beats": [
+          {
+            "cue": "最近才拍",
+            "fx": "impact"
+          },
+          {
+            "cue": "最近才拍",
+            "fx": "slam",
+            "text": "伪造",
+            "x": 540,
+            "y": 560,
+            "size": 216,
+            "rot": -6,
+            "dur": 45
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "加贺接着查。那堆手写稿，是野野口照着日高出版的书抄的，不是日高抄他的。",
+      "data": {
+        "bg": "bg_apt_search.png",
+        "ground": 1480,
+        "person": 480,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "mode": "record",
+        "actors": [
+          {
+            "who": "kaga",
+            "x": 700,
+            "facing": -1,
+            "intro": {
+              "name": "加贺恭一郎",
+              "role": "刑警 · 负责这个案子",
+              "cue": "加贺接着查"
+            }
+          }
+        ],
+        "spots": [
+          {
+            "cue": "手写稿",
+            "img": "prop_manuscripts.png",
+            "x": 230,
+            "y": 1230,
+            "label": "照着书抄的",
+            "until": "不是日高"
+          }
+        ],
+        "marks": [
+          {
+            "cue": "照着",
+            "x": 230,
+            "y": 1230,
+            "r": 120,
+            "text": "假"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "日高书里写的真人真事，当事人也站出来作证：是日高亲自去采访的。",
+      "data": {
+        "bg": "bg_street.png",
+        "ground": 1450,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "mode": "record",
+        "spots": [
+          {
+            "cue": "当事人",
+            "img": "prop_book.png",
+            "x": 500,
+            "y": 1080,
+            "label": "日高亲自采访写成",
+            "dur": 90
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.55,
+      "emotion": {
+        "calm": 0.5
+      },
+      "narration": "初美生前，和野野口几乎没来往。那条围裙，是日高整理前妻遗物时，被野野口偷偷拿走的。",
+      "data": {
+        "bg": "bg_living.png",
+        "ground": 1500,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "mode": "record",
+        "spots": [
+          {
+            "cue": "那条围裙",
+            "img": "prop_apron.png",
+            "x": 760,
+            "y": 1250,
+            "label": "偷来的",
+            "until": "拿走的"
+          }
+        ],
+        "marks": [
+          {
+            "cue": "偷偷",
+            "x": 760,
+            "y": 1250,
+            "r": 100,
+            "text": "假"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.7,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "就连那只被毒死的猫，毒药也是野野口自己放的。",
+      "data": {
+        "bg": "bg_garden.png",
+        "ground": 1500,
+        "person": 420,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.08
+        },
+        "mode": "record",
+        "actors": [
+          {
+            "who": "nonoguchi",
+            "x": 600,
+            "silhouette": true,
+            "steps": [
+              {
+                "cue": "毒药",
+                "act": "crouch"
+              }
+            ]
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_cat.png",
+            "x": 860,
+            "y": 1460,
+            "h": 96,
+            "z": 0.95
+          }
+        ],
+        "beats": [
+          {
+            "cue": "自己放的",
+            "fx": "impact"
+          }
+        ],
+        "marks": [
+          {
+            "cue": "自己放的",
+            "who": "nonoguchi",
+            "part": "head",
+            "r": 100,
+            "text": "是他"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.9,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "根本没有什么替人写书，也没有婚外情。野野口写的那份经过，从第一个字起，就是一个圈套。",
+      "data": {
+        "bg": "bg_interrogation.png",
+        "ground": 1500,
+        "person": 700,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "transition": "flash",
+        "actors": [
+          {
+            "who": "nonoguchi",
+            "x": 540,
+            "steps": [
+              {
+                "cue": "根本没有",
+                "act": "sit"
+              }
+            ]
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_table.png",
+            "x": 540,
+            "y": 1500,
+            "h": 160,
+            "z": 1.02
+          }
+        ],
+        "beats": [
+          {
+            "cue": "第一个字",
+            "fx": "impact"
+          },
+          {
+            "cue": "第一个字",
+            "fx": "shards",
+            "x": 540,
+            "y": 900,
+            "color": "#efe6d0",
+            "power": 1.5
+          },
+          {
+            "cue": "圈套",
+            "fx": "slam",
+            "text": "全是假的",
+            "x": 540,
+            "y": 560,
+            "size": 168,
+            "rot": -5,
+            "dur": 45
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.75,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "他要的不只是日高的命。他要日高死了以后，还身败名裂。",
+      "data": {
+        "bg": "bg_interrogation.png",
+        "ground": 1500,
+        "person": 700,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "nonoguchi",
+            "x": 540,
+            "steps": [
+              {
+                "cue": "他要的",
+                "act": "sit"
+              }
+            ]
+          }
+        ],
+        "cam": [
+          {
+            "t": 0,
+            "cut": true,
+            "look": {
+              "who": "nonoguchi",
+              "part": "head",
+              "s": 1.9,
+              "at": [
+                540,
+                840
+              ]
+            }
+          }
+        ],
+        "dim": [
+          {
+            "cue": "身败名裂",
+            "to": 0.4,
+            "dur": 20
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.3
+      },
+      "narration": "那他到底为什么恨日高？加贺回到他们读过的中学，才知道：当年野野口被人欺负，后来又被逼着，跟着欺负别人。",
+      "data": {
+        "bg": "bg_school.png",
+        "ground": 1600,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9050",
+          "amount": 0.15
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "fujio",
+            "x": 600,
+            "facing": -1,
+            "intro": {
+              "name": "藤尾正哉",
+              "role": "中学时的霸凌头目",
+              "cue": "被逼着"
+            }
+          },
+          {
+            "who": "nono_kid",
+            "x": 360,
+            "intro": {
+              "name": "野野口修（中学）",
+              "role": "被欺负，后来成了帮凶",
+              "cue": "当年野野口"
+            },
+            "steps": [
+              {
+                "cue": "被逼着",
+                "act": "down"
+              }
+            ]
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.55,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.3
+      },
+      "narration": "把他从这种日子里拉出来的，正是日高。",
+      "data": {
+        "bg": "bg_school.png",
+        "ground": 1600,
+        "person": 560,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9050",
+          "amount": 0.15
+        },
+        "actors": [
+          {
+            "who": "fujio",
+            "x": 820,
+            "facing": -1
+          },
+          {
+            "who": "nono_kid",
+            "x": 360
+          },
+          {
+            "who": "hidaka_kid",
+            "x": -100,
+            "intro": {
+              "name": "日高邦彦（中学）",
+              "role": "把野野口拉出泥潭的人",
+              "cue": "正是日高"
+            },
+            "steps": [
+              {
+                "cue": "把他",
+                "walk": 580,
+                "dur": 60
+              }
+            ]
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.3
+      },
+      "narration": "长大后，日高先成了作家，又把野野口介绍给出版社。美弥子告他的那场官司，日高也一直替野野口瞒着当年的事。",
+      "data": {
+        "bg": "bg_apt.png",
+        "ground": 1500,
+        "person": 620,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#ff9a50",
+          "amount": 0.08
+        },
+        "transition": "dip",
+        "actors": [
+          {
+            "who": "hidaka",
+            "x": 700,
+            "facing": -1
+          },
+          {
+            "who": "nonoguchi",
+            "x": 360
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.7,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "加贺问他：日高对你这么好，你为什么要杀他？野野口没有回答。",
+      "data": {
+        "bg": "bg_interrogation.png",
+        "ground": 1500,
+        "person": 700,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "nonoguchi",
+            "x": 280,
+            "steps": [
+              {
+                "cue": "加贺问他",
+                "act": "sit"
+              }
+            ]
+          },
+          {
+            "who": "kaga",
+            "x": 820,
+            "facing": -1,
+            "steps": [
+              {
+                "cue": "加贺问他",
+                "act": "sit"
+              }
+            ]
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_table.png",
+            "x": 570,
+            "y": 1500,
+            "h": 160,
+            "z": 1.02
+          }
+        ],
+        "pulse": {
+          "from": "为什么",
+          "to": "没有回答"
+        },
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.85,
+      "emotion": {
+        "calm": 0.4,
+        "afraid": 0.15
+      },
+      "narration": "加贺替他说了出来：你最不想输给的人，偏偏比你先成了作家。他对你越好，你心里就越恨他。",
+      "data": {
+        "bg": "bg_interrogation.png",
+        "ground": 1500,
+        "person": 700,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "nonoguchi",
+            "x": 280,
+            "steps": [
+              {
+                "cue": "加贺",
+                "act": "sit"
+              }
+            ]
+          },
+          {
+            "who": "kaga",
+            "x": 820,
+            "facing": -1,
+            "steps": [
+              {
+                "cue": "加贺",
+                "act": "sit"
+              }
+            ]
+          }
+        ],
+        "sprites": [
+          {
+            "img": "prop_table.png",
+            "x": 570,
+            "y": 1500,
+            "h": 160,
+            "z": 1.02
+          }
+        ],
+        "cam": [
+          {
+            "t": 0,
+            "cut": true,
+            "look": {
+              "who": "kaga",
+              "part": "head",
+              "s": 1.8,
+              "at": [
+                620,
+                840
+              ]
+            }
+          },
+          {
+            "cue": "他对你",
+            "cut": true,
+            "look": {
+              "who": "nonoguchi",
+              "part": "head",
+              "s": 2.0,
+              "at": [
+                460,
+                840
+              ]
+            }
+          }
+        ],
+        "beats": [
+          {
+            "cue": "越恨他",
+            "fx": "focus",
+            "who": "nonoguchi",
+            "part": "head",
+            "dur": 24
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.6,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.3
+      },
+      "narration": "不为钱，不为情，也不为仇。只是看不得别人比自己过得好。这，就是恶意。",
+      "data": {
+        "bg": "bg_study.png",
+        "ground": 1520,
+        "person": 620,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "dimFrom": 0.4,
+        "actors": [
+          {
+            "who": "hidaka",
+            "x": 560,
+            "steps": [
+              {
+                "cue": "不为钱",
+                "act": "dead"
+              }
+            ]
+          }
+        ],
+        "mono": {
+          "from": "不为钱"
+        },
+        "beats": [
+          {
+            "cue": "这，就是恶意",
+            "fx": "slam",
+            "text": "恶意",
+            "x": 540,
+            "y": 700,
+            "size": 240,
+            "rot": 0,
+            "dur": 80,
+            "color": "#e8e0d0"
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "type": "puppet",
+      "intensity": 0.5,
+      "emotion": {
+        "calm": 0.4,
+        "melancholic": 0.3
+      },
+      "narration": "你身边，有没有一个对你很好，你却怎么也喜欢不起来的人？",
+      "data": {
+        "bg": "bg_interrogation.png",
+        "ground": 1500,
+        "person": 700,
+        "light": {
+          "x": 900,
+          "y": 400
+        },
+        "grade": {
+          "color": "#3a5aa8",
+          "amount": 0.16,
+          "bright": 0.92
+        },
+        "actors": [
+          {
+            "who": "nonoguchi",
+            "x": 540,
+            "steps": [
+              {
+                "cue": "你身边",
+                "act": "sit"
+              }
+            ]
+          }
+        ],
+        "dim": [
+          {
+            "cue": "喜欢不起来",
+            "to": 0.9,
+            "dur": 50
+          }
+        ],
+        "fx": [
+          "dust"
+        ]
+      },
+      "hold": 1.5
+    }
+  ]
+}

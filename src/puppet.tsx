@@ -4,6 +4,7 @@ import {DISPLAY, PIXEL, PX, SCENE_STARTS, SceneData, TIMELINE, beatPulse, cueFra
 import {Sfx} from './ui';
 import {MeshPuppet, meshRig} from './mesh';
 import {actorBody} from './acting';
+import {PixelSpec, drawPixelPerson} from './pixelman';
 import {FocusLines, Glint, Ink, Insert, RgbDefs, Shards, Slam, Whisper, heartK} from './climax';
 
 /**
@@ -35,7 +36,7 @@ const noise = (f: number, s: number) => Math.sin(f / 23 + s) * 0.6 + Math.sin(f 
 
 // ---------------------------------------------------------------- 人物
 type Step = {cue: string; walk?: number; to?: number; dur?: number; pose?: string; act?: string; after?: string; size?: number};
-type Actor = {who: string; x: number; y?: number; scale?: number; facing?: 1 | -1; enter?: string; exit?: string; steps?: Step[]; z?: number; silhouette?: boolean};
+type Actor = {who: string; x: number; y?: number; scale?: number; facing?: 1 | -1; enter?: string; exit?: string; steps?: Step[]; z?: number; silhouette?: boolean; intro?: {name: string; role: string; cue?: string; dur?: number}};
 
 const RIG_OF: Record<string, string> = {man: 'yosuke', girl: 'yukiho_kid', boy: 'ryoji_kid'};
 const RIG_H: Record<string, number> = {man: 560, girl: 430, boy: 445};
@@ -87,6 +88,7 @@ const actorState = (scene: SceneData, ac: Actor, frame: number, ground: number, 
       prevPose = pose;
       pose = s.pose;
       poseStart = s.at;
+      if (s.pose === 'dead') rot = -facing * 90;
       if (s.pose === 'fall') {
         // 先被打得一顿，膝盖一软，越倒越快，落地弹一下
         const k = frame - s.at;
@@ -96,7 +98,8 @@ const actorState = (scene: SceneData, ac: Actor, frame: number, ground: number, 
     }
   }
   const seq = SEQS[ac.who];
-  const h = (seq ? person * (CAST[ac.who]?.height ?? 1) * (ac.scale ?? 1) : (RIG_H[ac.who] ?? 450) * (ac.scale ?? 1)) * size;
+  const code = CODE_CAST[ac.who];
+  const h = (code ? person * code.height * (ac.scale ?? 1) : seq ? person * (CAST[ac.who]?.height ?? 1) * (ac.scale ?? 1) : (RIG_H[ac.who] ?? 450) * (ac.scale ?? 1)) * size;
   const cur = acts.filter((a) => a[0] <= frame).sort((p, q) => p[0] - q[0]).pop() ?? [-999, 'stand'];
   const alpha = (enterAt >= 0 ? prog(frame, enterAt, 14) : 1) * (1 - (ac.exit ? prog(frame, cueFrame(scene, ac.exit, 999), 20) : 0));
   return {x, y, facing, walking, rot, pose: seq ? cur[1] : pose, prevPose, poseStart, act: cur[1], actStart: cur[0], h, alpha, visible: frame >= enterAt};
@@ -120,7 +123,7 @@ const SeqActorView: React.FC<{scene: SceneData; ac: Actor; ground: number; perso
   const sq = lib[name];
   const n = Math.max(0, Math.floor((frame - Math.max(0, st.actStart)) / HOLD));
   const idx = sq.loop ? n % sq.frames.length : Math.min(n, sq.frames.length - 1);
-  const k = st.h / sq.unit;
+  const k = PIXEL ? Math.max(1, Math.round(st.h / sq.unit)) : st.h / sq.unit; // 像素风：只按整数倍放大
   const src_ = src(`seq_${ac.who}/${name}/${sq.frames[idx]}`);
   const box: React.CSSProperties = {position: 'absolute', left: -sq.ax * k, top: -sq.ay * k, width: sq.w * k, height: sq.h * k};
   // 投影：朝光源的反方向倒在地上
@@ -147,8 +150,58 @@ const SeqActorView: React.FC<{scene: SceneData; ac: Actor; ground: number; perso
   );
 };
 
+// 代码画像素人物（src/pixelman.ts）：每帧按姿势逐像素画，原生分辨率画好再按像素格放大
+const CODE_CAST = ((TIMELINE.theme as {pixelCast?: Record<string, PixelSpec>} | undefined)?.pixelCast ?? {}) as Record<string, PixelSpec>;
+
+const CodeActorView: React.FC<{scene: SceneData; ac: Actor; ground: number; person: number; tint: string}> = ({scene, ac, ground, person, tint}) => {
+  const frame = useCurrentFrame();
+  const ref = React.useRef<HTMLCanvasElement>(null);
+  const st = actorState(scene, ac, frame, ground, person);
+  const spec = CODE_CAST[ac.who];
+  const {body} = actorBody(st, frame, ac.x * 0.013, true);
+  const seated = st.pose === 'sit' || st.pose === 'write';
+  const r = drawPixelPerson({...spec, height: st.h / (100 * PX)}, {...body, face: undefined}, 0, seated);
+  // 倒地等旋转：在原生分辨率上转（最近邻），像素格不乱
+  const ang = (st.rot * Math.PI) / 180;
+  const D = Math.ceil(Math.hypot(r.w, r.h));
+  const cw = ang ? D * 2 : r.w;
+  const chh = ang ? D * 2 : r.h;
+  const ox = ang ? D : r.ax;
+  const oy = ang ? D : r.ay;
+  React.useLayoutEffect(() => {
+    const cv = ref.current;
+    if (!cv) return;
+    const c = cv.getContext('2d')!;
+    c.clearRect(0, 0, cw, chh);
+    const tmp = document.createElement('canvas');
+    tmp.width = r.w;
+    tmp.height = r.h;
+    tmp.getContext('2d')!.putImageData(new ImageData(r.data, r.w, r.h), 0, 0);
+    c.imageSmoothingEnabled = false;
+    c.save();
+    c.translate(ox, oy);
+    c.rotate(ang);
+    c.drawImage(tmp, -r.ax, -r.ay);
+    c.restore();
+  });
+  if (!st.visible) return null;
+  const look = ac.silhouette ? 'brightness(0.06)' : tint;
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, opacity: st.alpha < 0.5 ? 0 : 1}}>
+      <div style={{position: 'absolute', left: snap(st.x - st.h * 0.18), top: snap(ground - PX * 2), width: snap(st.h * 0.36), height: PX * 3, background: 'rgba(0,0,0,0.35)'}} />
+      <canvas
+        ref={ref}
+        width={cw}
+        height={chh}
+        style={{position: 'absolute', left: snap(st.x) - ox * PX, top: snap(st.y) - oy * PX, width: cw * PX, height: chh * PX, imageRendering: 'pixelated', transform: `scaleX(${st.facing})`, transformOrigin: `${ox * PX}px ${oy * PX}px`, filter: look}}
+      />
+    </div>
+  );
+};
+
 const ActorView: React.FC<{scene: SceneData; ac: Actor & {silhouette?: boolean}; ground: number; person?: number; light: Light; tint: string}> = ({scene, ac, ground, person = 560, light, tint}) => {
   const frame = useCurrentFrame();
+  if (CODE_CAST[ac.who]) return <CodeActorView scene={scene} ac={ac} ground={ground} person={person} tint={tint} />;
   if (SEQS[ac.who]) return <SeqActorView scene={scene} ac={ac} ground={ground} person={person} light={light} tint={tint} />;
   const st = actorState(scene, ac, frame, ground);
   if (!st.visible) return null;
@@ -553,6 +606,37 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
         if (b.fx === 'whisper') return <Whisper key={i} at={b.at} text={b.text ?? ''} x={x} y={y} size={b.size} dur={b.dur} />;
         return null;
       })}
+      {/* 证物特写：在物品所在的位置弹出放大框，引线连到物品 */}
+      {((d.spots ?? []) as Spot[]).map((q, i) => {
+        const a0 = cueFrame(scene, q.cue, 0);
+        const a1 = q.until ? Math.max(cueFrame(scene, q.until, dur), a0 + 45) : a0 + (q.dur ?? 75);
+        if (frame < a0 || frame > a1) return null;
+        const [sx, sy] = toScreen([q.x, q.y]);
+        return <SpotView key={i} k={frame - a0} left={a1 - frame} sx={sx} sy={sy} img={src(q.img)} label={q.label} side={q.side ?? (sx > 540 ? -1 : 1)} />;
+      })}
+      {/* 红圈批注：圈出破绽 */}
+      {((d.marks ?? []) as {cue: string; x?: number; y?: number; who?: string; part?: string; r?: number; text?: string}[]).map((q, i) => {
+        const a0 = cueFrame(scene, q.cue, 0);
+        if (frame < a0) return null;
+        const st = q.who ? whoState(q.who) : null;
+        const [sx, sy] = st ? toScreen(partPos(st, q.part ?? 'head')) : toScreen([q.x ?? 540, q.y ?? 900]);
+        return <MarkView key={i} k={frame - a0} sx={sx} sy={sy} r={q.r ?? 90} text={q.text} />;
+      })}
+      {/* 人物第一次出场：名牌 + 人物关系 */}
+      {actors.map((ac, i) => {
+        if (!ac.intro) return null;
+        const a0 = ac.intro.cue ? cueFrame(scene, ac.intro.cue, 0) : Math.max(0, ac.enter ? cueFrame(scene, ac.enter, 0) : 6);
+        const k = frame - a0;
+        const len = ac.intro.dur ?? 100;
+        if (k < 0 || k > len) return null;
+        const st = whoState(ac.who);
+        if (!st) return null;
+        const [hx, hy] = toScreen(partPos(st, 'head'));
+        return <IntroTag key={i} k={k} left={len - k} hx={hx} hy={hy} name={ac.intro.name} role={ac.intro.role} />;
+      })}
+      {/* 叙事视角：野野口的手记（暖、稿纸）/ 加贺的记录（冷） */}
+      {d.mode && <ModeTag mode={d.mode} />}
+      {d.vhs && <Vhs />}
       {((d.inserts ?? []) as {cue: string; until: string; img: string; caption?: string}[]).map((q, i) => (
         <Insert key={i} at={cueFrame(scene, q.cue, 0)} until={Math.max(cueFrame(scene, q.until, dur), cueFrame(scene, q.cue, 0) + 75)} img={src(q.img)} caption={q.caption} />
       ))}
@@ -580,5 +664,105 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
         </div>
       )}
     </>
+  );
+};
+
+// ---------------------------------------------------------------- 像素风叠加元素
+type Spot = {cue: string; until?: string; dur?: number; img: string; x: number; y: number; label?: string; side?: 1 | -1};
+const PXT = '"Fusion Pixel 12px", "Noto Sans CJK SC", sans-serif';
+const stepIn = (k: number, n = 6) => Math.min(1, Math.floor(k / 2) / (n / 2)); // 分档出现（像素风不做平滑缩放）
+
+/** 证物特写：放大框（白边黑框），引线连到物品，下方小字说明 */
+const SpotView: React.FC<{k: number; left: number; sx: number; sy: number; img: string; label?: string; side: 1 | -1}> = ({k, left, sx, sy, img, label, side}) => {
+  const p = stepIn(k) * (left < 6 ? Math.max(0, left / 6) : 1);
+  if (p <= 0) return null;
+  const S = 360;
+  const bx = snap(Math.max(40, Math.min(1080 - S - 40, sx + side * 120 - (side < 0 ? S : 0))));
+  const by = snap(Math.max(420, Math.min(780, sy - S - 80))); // 放在画面上半部，不挡字幕和人物脚下
+  const cx = bx + S / 2;
+  const cy = by + S;
+  return (
+    <AbsoluteFill>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <line x1={sx} y1={sy} x2={cx} y2={cy} stroke="#fff" strokeWidth={PX} strokeDasharray={`${PX * 2} ${PX * 2}`} opacity={p} />
+        <rect x={sx - PX * 3} y={sy - PX * 3} width={PX * 6} height={PX * 6} fill="none" stroke="#fff" strokeWidth={PX} opacity={p} />
+      </svg>
+      <div style={{position: 'absolute', left: bx, top: by, width: S, height: S, transform: `scale(${p})`, transformOrigin: '50% 100%', background: '#141018', border: `${PX * 2}px solid #f2ece0`, boxShadow: `0 0 0 ${PX}px #000, ${PX * 2}px ${PX * 2}px 0 ${PX}px #000`}}>
+        <Img src={img} style={{position: 'absolute', inset: PX * 4, width: S - PX * 12, height: S - PX * 12, objectFit: 'contain', imageRendering: 'pixelated'}} />
+      </div>
+      {label && p >= 1 && (
+        <div style={{position: 'absolute', left: bx - 40, width: S + 80, top: by + S + PX * 4, textAlign: 'center', fontFamily: PXT, fontSize: 36, color: '#ffe9a8', textShadow: PIXEL_SHADOW}}>{label}</div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+const PIXEL_SHADOW = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([x, y]) => `${x * PX}px ${y * PX}px 0 #000`).join(', ');
+
+/** 红圈批注：方块像素圆，一笔画出来，旁边写字 */
+const MarkView: React.FC<{k: number; sx: number; sy: number; r: number; text?: string}> = ({k, sx, sy, r, text}) => {
+  const draw = Math.min(1, k / 10);
+  const pts: [number, number][] = [];
+  const n = Math.floor(48 * draw);
+  for (let i = 0; i <= n; i++) {
+    const a = -Math.PI / 2 + (i / 48) * Math.PI * 2.1;
+    pts.push([snap(sx + Math.cos(a) * r * 1.15), snap(sy + Math.sin(a) * r)]);
+  }
+  return (
+    <AbsoluteFill>
+      {pts.map(([x, y], i) => (
+        <div key={i} style={{position: 'absolute', left: x - PX * 1.5, top: y - PX * 1.5, width: PX * 3, height: PX * 3, background: '#e0281c'}} />
+      ))}
+      {text && draw >= 1 && <div style={{position: 'absolute', left: snap(sx - 300), width: 600, top: snap(sy + r + 16), textAlign: 'center', fontFamily: PXT, fontSize: 40, color: '#ff5040', textShadow: PIXEL_SHADOW}}>{text}</div>}
+    </AbsoluteFill>
+  );
+};
+
+/** 人物名牌：头顶上方，名字大字 + 关系小字，引线指向人物 */
+const IntroTag: React.FC<{k: number; left: number; hx: number; hy: number; name: string; role: string}> = ({k, left, hx, hy, name, role}) => {
+  const on = k >= 2 && left > 2;
+  if (!on) return null;
+  const typed = Math.min(role.length, Math.floor((k - 2) / 1.5));
+  const W = Math.max(name.length * 62, role.length * 35) + 80;
+  const bx = snap(Math.max(30, Math.min(1080 - W - 30, hx - W / 2)));
+  const by = snap(Math.max(400, hy - 240));
+  return (
+    <AbsoluteFill>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <line x1={hx} y1={snap(hy - 50)} x2={snap(Math.min(Math.max(hx, bx + 20), bx + W - 20))} y2={by + 150} stroke="#fff" strokeWidth={PX} />
+      </svg>
+      <div style={{position: 'absolute', left: bx, top: by, width: W, padding: '12px 24px', background: 'rgba(12,10,18,0.92)', border: `${PX}px solid #f2ece0`, boxShadow: `${PX * 2}px ${PX * 2}px 0 #000`, fontFamily: PXT}}>
+        <div style={{fontSize: 60, color: '#ffe9a8', lineHeight: 1.2, whiteSpace: 'nowrap'}}>{name}</div>
+        <div style={{fontSize: 34, color: '#e8e2d6', lineHeight: 1.4, marginTop: 6, whiteSpace: 'nowrap'}}>{role.slice(0, typed)}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 叙事视角标签与调色：note = 野野口的手记（暖色稿纸），record = 加贺的记录（冷色） */
+const ModeTag: React.FC<{mode: 'note' | 'record'}> = ({mode}) => {
+  const note = mode === 'note';
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: note ? '#ffb060' : '#4070c0', mixBlendMode: 'soft-light', opacity: note ? 0.35 : 0.3}} />
+      {note && <AbsoluteFill style={{boxShadow: `inset 0 0 0 ${PX * 6}px rgba(236,216,170,0.55), inset 0 0 0 ${PX * 7}px rgba(60,40,20,0.8)`}} />}
+      <div style={{position: 'absolute', left: 48, top: 330, padding: '8px 20px', fontFamily: PXT, fontSize: 36, color: note ? '#3a2814' : '#e8f0ff', background: note ? '#ecd8aa' : '#1c2a48', border: `${PX}px solid ${note ? '#3a2814' : '#8aa8e0'}`}}>
+        {note ? '✎ 野野口写的经过（他的说法）' : '■ 警方调查'}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 录像带画面：扫描线、横向抖动条、REC 字样 */
+const Vhs: React.FC = () => {
+  const f = useCurrentFrame();
+  const band = (f * 13) % 1920;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{backgroundImage: `repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0px, rgba(0,0,0,0.25) ${PX}px, transparent ${PX}px, transparent ${PX * 2}px)`}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: snap(band), height: PX * 6, background: 'rgba(255,255,255,0.12)'}} />
+      <div style={{position: 'absolute', left: 60, top: 340, fontFamily: PXT, fontSize: 48, color: '#ff4030', opacity: Math.floor(f / 15) % 2 ? 1 : 0.2}}>● REC</div>
+      <div style={{position: 'absolute', right: 60, top: 340, fontFamily: PXT, fontSize: 40, color: '#f0f0f0'}}>PLAY ▶</div>
+    </AbsoluteFill>
   );
 };

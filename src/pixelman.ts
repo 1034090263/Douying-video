@@ -23,10 +23,24 @@ export type PixelSpec = {
   glasses?: boolean;
   hat?: string; // 帽子颜色
   collar?: string; // 领口/衬衫
+  tie?: string; // 领带
   build?: number; // 胖瘦（1 = 正常）
+  face?: keyof typeof FACES; // 脸型
 };
 
 type RGB = [number, number, number];
+
+/** 脸型：long 脸长、jaw 下颌宽方、chin 下巴前突、nose 鼻子大小、brow 眉毛粗细 */
+export const FACES = {
+  oval: {long: 1.0, jaw: 0, chin: 0, nose: 0.3, brow: 1},
+  thin: {long: 1.1, jaw: -0.6, chin: 0.6, nose: 0.5, brow: 0.8},
+  square: {long: 1.02, jaw: 1, chin: 0.3, nose: 0.8, brow: 1.3},
+  long: {long: 1.16, jaw: 0.6, chin: 0.5, nose: 0.7, brow: 1.4},
+  round: {long: 0.92, jaw: 0.3, chin: -0.3, nose: 0.2, brow: 1},
+  soft: {long: 0.98, jaw: -0.3, chin: 0, nose: 0, brow: 0.7},
+  sharp: {long: 1.08, jaw: -0.5, chin: 0.8, nose: 0.4, brow: 0.8},
+  heavy: {long: 1.0, jaw: 1.4, chin: 0.2, nose: 0.9, brow: 1.6},
+};
 const hex = (h: string): RGB => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const shade = (c: RGB, k: number): RGB => [Math.round(c[0] * k), Math.round(c[1] * k), Math.round(c[2] * k)];
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -111,7 +125,7 @@ class Layer {
  * 画一帧：返回原生分辨率的 RGBA 像素（宽 w、高 h），脚底锚点在 (ax, ay)。
  * body：poseBody / walkBody 的结果；lift：身体上下起伏（像素）。
  */
-export const drawPixelPerson = (spec: PixelSpec, body: Body, lift = 0) => {
+export const drawPixelPerson = (spec: PixelSpec, body: Body, lift = 0, chair = false) => {
   const S = spec.height; // 比例
   const W = Math.ceil(110 * S);
   const H = Math.ceil(130 * S);
@@ -133,10 +147,13 @@ export const drawPixelPerson = (spec: PixelSpec, body: Body, lift = 0) => {
   const torso = 28 * S;
   const upper = 15 * S;
   const fore = 14 * S;
-  const headR = 8.6 * S * (S < 0.9 ? 1.1 : 1);
+  const headR = 7.6 * S * (S < 0.9 ? 1.12 : 1);
   const legR = 4.3 * S * B;
   const armR = 3.3 * S * B;
-  const hip: [number, number] = [ax, ay - thigh - shin - 1.5 * S - lift];
+  // 胯部高度：按两条腿的姿势算，让较低的那只脚正好踩在地上（坐下时由椅子托住）
+  const legDrop = (L?: Limb) => thigh * Math.cos(rad(L?.swing ?? 0)) + shin * Math.cos(rad((L?.swing ?? 0) - (L?.bend ?? 0)));
+  const drop = Math.max(legDrop(body.leg_near), legDrop(body.leg_far));
+  const hip: [number, number] = [ax, ay - drop - 1.5 * S - lift];
   const lean = (body.lean ?? 0) + (body.chest ?? 0) * 0.6;
   const [ldx, ldy] = dirOf(180 - lean); // 躯干朝上
   const neck: [number, number] = [hip[0] + ldx * torso, hip[1] + ldy * torso];
@@ -231,6 +248,9 @@ export const drawPixelPerson = (spec: PixelSpec, body: Body, lift = 0) => {
       }
       for (let y = Math.round(neck[1] + 2); y < hem; y++) ly.set(neck[0] + tw * 0.55 + ((y - neck[1]) / (hem - neck[1])) * tw * 0.7, y, shade(c2, 0.78));
     }
+    if (spec.tie) {
+      for (let t = 0.05; t < 0.6; t += 0.04) ly.disk(neck[0] + (hip[0] - neck[0]) * t + tw * 0.62, neck[1] + (hip[1] - neck[1]) * t + 1, 0.7 * S, hex(spec.tie));
+    }
     if (spec.collar) ly.poly([P(neck, tw * 0.1), P(neck, tw * 0.8), P([neck[0] - ldx * -3 * S, neck[1] - ldy * -3 * S], tw * 0.4)], hex(spec.collar));
     // 脖子
     ly.seg(neck, [neck[0] + hdx * 2.5 * S, neck[1] + hdy * 2.5 * S], 1.8 * S, 1.8 * S, () => skin);
@@ -243,62 +263,121 @@ export const drawPixelPerson = (spec: PixelSpec, body: Body, lift = 0) => {
     const ly = new Layer(W, H);
     const [cx, cy] = headC;
     const r = headR;
-    ly.disk(cx, cy, r, skin);
-    // 鼻子
-    ly.set(cx + r + 0.4, cy + 1 * S, skin);
-    // 头发：后脑和头顶，按发型加长
+    const F = {...FACES[spec.face ?? 'oval']};
+    const kid = S < 0.9;
+    // 侧脸轮廓（u 向前、v 向下，单位 = r）：后脑 → 头顶 → 额头 → 眉骨 → 鼻 → 嘴 → 下巴 → 下颌 → 后颈
+    const prof: [number, number][] = [
+      [-0.98, 0.05], [-0.95, -0.42], [-0.72, -0.82], [-0.25, -1.02], [0.25, -1.0], [0.62, -0.78],
+      [0.8, -0.42], [0.86, -0.22], [0.8, -0.1],
+      [0.82 + F.nose * 0.12, 0.08], [0.92 + F.nose * 0.22, 0.22], [0.84, 0.3],
+      [0.88, 0.4], [0.83, 0.47], [0.86, 0.56], [0.78, 0.63],
+      [0.8 + F.chin * 0.1, 0.78], [0.66 + F.chin * 0.05, 0.9],
+      [0.3 + F.jaw * 0.12, 0.86 + F.jaw * 0.04], [-0.1 + F.jaw * 0.12, 0.66 + F.jaw * 0.1], [-0.42, 0.52], [-0.78, 0.36],
+    ];
+    const kv = kid ? 0.88 : F.long; // 孩子脸短
+    const kn = kid ? 0.5 : 1; // 孩子鼻子小
+    const pt = ([u, v]: [number, number]): [number, number] => {
+      const isNose = v > -0.05 && v < 0.32 && u > 0.8;
+      return [cx + (isNose ? 0.8 + (u - 0.8) * kn : u) * r, cy + v * r * kv];
+    };
+    const outline = prof.map(pt);
+    ly.poly(outline, skin);
+    // 耳朵
+    ly.poly([pt([-0.18, -0.12]), pt([-0.05, -0.1]), pt([-0.02, 0.18]), pt([-0.16, 0.24]), pt([-0.26, 0.08])], shade(skin, 0.86));
+    // 头发：在「放大一圈的头型」里，按发型划出区域
+    const inPoly = (x: number, y: number, P: [number, number][]) => {
+      let ins = false;
+      for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+        if (P[i][1] > y !== P[j][1] > y && x < ((P[j][0] - P[i][0]) * (y - P[i][1])) / (P[j][1] - P[i][1]) + P[i][0]) ins = !ins;
+      }
+      return ins;
+    };
+    const grow = (k: number) => prof.map(([u, v]) => pt([u * k, v * k - (k - 1) * 0.15]));
+    const shell = grow(1.13);
     const hs = spec.hairStyle;
-    if (hs !== 'bald') {
-      for (let y = Math.floor(cy - r - 2); y <= Math.ceil(cy + r * 2.6); y++)
-        for (let x = Math.floor(cx - r - 3); x <= Math.ceil(cx + r + 2); x++) {
-          const dx = x - cx;
-          const dy = y - cy;
-          const inHead = dx * dx + dy * dy <= (r + 0.8) ** 2;
-          let h = false;
-          if (inHead && (dy < -r * 0.25 + dx * 0.15 || dx < -r * 0.15)) h = true; // 头顶 + 后脑
-          if (hs === 'messy' && dy < -r * 0.75 && dx * dx + dy * dy <= (r + 1.6) ** 2 && (x + y) % 2 === 0) h = true;
-          if ((hs === 'messy' || hs === 'bob' || hs === 'long') && dx > r * 0.2 && dx < r * 0.95 && dy > -r * 0.4 && dy < -r * 0.05) h = true; // 刘海
-          if (hs === 'bob' && dx < r * 0.3 && dy >= 0 && dy < r * 1.05 && dx * dx + dy * dy <= (r + 1.5) ** 2) h = true;
-          if (hs === 'long' && dx < r * 0.15 && dx > -r - 1.5 && dy >= 0 && dy < r * 2.6) h = true;
-          if (hs === 'ponytail' && dx < -r * 0.6 && dx > -r - 3 && dy > -r * 0.2 && dy < r * 1.6) h = true;
-          if (hs === 'bun' && (dx + r * 0.75) ** 2 + (dy + r * 0.6) ** 2 <= (r * 0.5) ** 2) h = true;
-          if (hs === 'slick' && inHead && dy < -r * 0.15) h = true;
-          if (h) ly.set(x, y, (x * 3 + y * 5) % 7 === 0 ? shade(hair, 1.6) : dy < -r * 0.5 && dx > -r * 0.3 && dx < r * 0.3 ? shade(hair, 1.35) : hair);
-        }
-    } else {
-      for (let y = Math.floor(cy - r); y <= cy + r * 0.3; y++) for (let x = Math.floor(cx - r - 1); x < cx - r * 0.35; x++) if ((x - cx) ** 2 + (y - cy) ** 2 <= (r + 0.6) ** 2 && y > cy - r * 0.4) ly.set(x, y, hair);
-    }
+    const region = (u: number, v: number) => {
+      switch (hs) {
+        case 'bald':
+          return u < -0.25 && v > -0.45 && v < 0.3;
+        case 'slick':
+          return v < -0.52 + Math.max(0, -u - 0.2) * 0.7 || (u < -0.4 && v < 0.2);
+        case 'short':
+          return (v < -0.5 && u < 0.66) || (u < -0.32 && v < 0.28);
+        case 'messy':
+          return (v < -0.38 && u < 0.8) || (u < -0.3 && v < 0.35) || (u > 0.35 && u < 0.85 && v < -0.2 && v > -0.6 && (Math.round(u * 10) % 2 === 0 || v < -0.32));
+        case 'bob':
+          return (v < -0.42 && u < 0.75) || (u < -0.2 && v < 0.82) || (u > 0.35 && u < 0.78 && v < -0.3);
+        case 'long':
+          return (v < -0.42 && u < 0.75) || (u < -0.25 && v < 0.6) || (u > 0.35 && u < 0.78 && v < -0.3);
+        case 'bun':
+        case 'ponytail':
+          return v < -0.45 || (u < -0.3 && v < 0.2);
+      }
+      return false;
+    };
+    for (let y = Math.floor(cy - r * 1.4); y <= Math.ceil(cy + r * 3); y++)
+      for (let x = Math.floor(cx - r * 1.6); x <= Math.ceil(cx + r * 1.3); x++) {
+        const u = (x - cx) / r;
+        const v = (y - cy) / (r * kv);
+        let h = inPoly(x, y, shell) && region(u, v);
+        if (hs === 'long' && u > -1.12 && u < -0.3 && v >= 0 && v < 2.5 - Math.max(0, -u - 0.9) * 2) h = true; // 长发垂到背后
+        if (hs === 'bob' && u > -1.1 && u < -0.25 && v >= 0 && v < 0.95) h = true;
+        if (hs === 'bun' && (u + 0.82) ** 2 + (v + 0.55) ** 2 < 0.13) h = true;
+        if (hs === 'ponytail' && u < -0.85 && u > -1.35 && v > -0.4 && v < 1.4) h = true;
+        if (hs === 'messy' && v < -0.85 && v > -1.3 && inPoly(x, y, grow(1.28)) && (Math.floor(u * 6) + Math.floor(v * 3)) % 2 === 0) h = true; // 乱发尖
+        if (h) ly.set(x, y, ((x * 3 + y * 5) % 9 === 0 ? shade(hair, 1.55) : v < -0.62 && u > -0.4 && u < 0.3 ? shade(hair, 1.3) : hair));
+      }
     if (spec.hat) {
       const hc = hex(spec.hat);
-      ly.poly([[cx - r - 1, cy - r * 0.35], [cx + r + 0.5, cy - r * 0.35], [cx + r * 0.7, cy - r - 1.5], [cx - r * 0.8, cy - r - 1.5]], hc);
-      ly.poly([[cx + r * 0.3, cy - r * 0.45], [cx + r + 3 * S, cy - r * 0.3], [cx + r + 3 * S, cy - r * 0.1], [cx + r * 0.3, cy - r * 0.15]], hc);
+      ly.poly(grow(1.14).filter((q, i) => i < 7).concat([pt([0.7, -0.5]), pt([-0.95, -0.3])]), hc);
+      ly.poly([pt([0.4, -0.52]), pt([1.25, -0.48]), pt([1.25, -0.38]), pt([0.4, -0.4])], shade(hc, 0.8));
     }
-    // 眼睛、耳朵
-    const ex = cx + r * 0.52;
-    const ey = cy - r * 0.05;
-    ly.set(ex, ey, ink);
-    ly.set(ex, ey + 1, ink);
-    ly.set(ex, ey - 2, shade(hair, 0.8));
-    ly.set(ex + 1, ey - 2, shade(hair, 0.8));
-    ly.set(cx + r * 0.65, cy + r * 0.25, shade(skin, 0.88));
-    if (spec.hairStyle !== 'long' && spec.hairStyle !== 'bob') ly.set(cx - r * 0.15, cy + 0.5, shade(skin, 0.75));
+    // 五官
+    const [ex, ey] = pt([0.55, -0.16]);
+    const eh = Math.max(2, Math.round(S * 1.7));
+    const ew = Math.max(1, Math.round(S * 1.0));
+    for (let yy = 0; yy < eh; yy++) for (let xx = 0; xx < ew; xx++) ly.set(ex + xx, ey + yy - Math.floor(eh / 2), ink);
+    if (S > 1.3) ly.set(ex + ew - 1, ey - Math.floor(eh / 2), [235, 235, 240]);
+    const bw = Math.max(2, Math.round(S * (F.brow ?? 1) * 1.6));
+    for (let xx = 0; xx < bw; xx++) for (let yy = 0; yy < Math.max(1, Math.round(S * 0.6 * (F.brow ?? 1))); yy++) ly.set(ex - 1 + xx, ey - Math.floor(eh / 2) - Math.max(2, Math.round(S * 1.3)) + yy, shade(hair, 0.75));
+    const [mx, my] = pt([0.78, 0.47]);
+    for (let xx = 0; xx < Math.max(1, Math.round(S)); xx++) ly.set(mx - xx, my, shade(skin, 0.62));
+    const [nx, ny] = pt([0.8, 0.2]);
+    ly.set(nx, ny, shade(skin, 0.8));
     if (spec.glasses) {
-      for (let x = Math.round(ex - 1.5); x <= Math.round(ex + 1.5); x++) {
-        ly.set(x, ey - 1.5, ink);
-        ly.set(x, ey + 1.5, ink);
+      const gw = Math.max(3, Math.round(S * 2.6));
+      const gh = Math.max(3, Math.round(S * 2.2));
+      const gx = ex - Math.round(gw / 3);
+      const gy = ey - Math.round(gh / 2) - 1;
+      for (let xx = 0; xx <= gw; xx++) {
+        ly.set(gx + xx, gy, ink);
+        ly.set(gx + xx, gy + gh, ink);
       }
-      for (let x = Math.round(cx - r * 0.1); x < ex - 1.5; x++) ly.set(x, ey - 1, ink);
+      for (let yy = 0; yy <= gh; yy++) {
+        ly.set(gx, gy + yy, ink);
+        ly.set(gx + gw, gy + yy, ink);
+      }
+      const [tx] = pt([-0.12, 0]);
+      for (let x = Math.round(tx); x < gx; x++) ly.set(x, gy + 1, ink);
     }
-    // 嘴
-    ly.set(cx + r * 0.75, cy + r * 0.45, shade(skin, 0.7));
     ly.shadeLeft(0.85);
     ly.lightRight(1.1);
     ly.outline(ink);
     return ly;
   };
 
-  // 叠放：远臂、远腿 → 躯干 → 近腿 → 头 → 近臂
+  // 叠放：（椅子）远臂、远腿 → 躯干 → 近腿 → 头 → 近臂
   const layers: Layer[] = [];
+  if (chair) {
+    const ch = new Layer(W, H);
+    const wood: RGB = [96, 70, 48];
+    const seatY = hip[1] + legR;
+    ch.poly([[hip[0] - 7 * S, seatY], [hip[0] + 9 * S, seatY], [hip[0] + 9 * S, seatY + 2.5 * S], [hip[0] - 7 * S, seatY + 2.5 * S]], wood);
+    ch.poly([[hip[0] - 8 * S, seatY - 22 * S], [hip[0] - 5.5 * S, seatY - 22 * S], [hip[0] - 5.5 * S, ay], [hip[0] - 8 * S, ay]], shade(wood, 0.85));
+    ch.poly([[hip[0] + 6.5 * S, seatY], [hip[0] + 8.5 * S, seatY], [hip[0] + 8.5 * S, ay], [hip[0] + 6.5 * S, ay]], shade(wood, 0.7));
+    ch.outline(ink);
+    layers.push(ch);
+  }
   const farArm = drawArm(body.arm_far, true);
   layers.push(farArm.ly, drawLeg(body.leg_far, true));
   if (spec.bottomType === 'skirt' || spec.bottomType === 'dress' || spec.bottomType === 'longskirt') {

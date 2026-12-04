@@ -1,0 +1,205 @@
+{
+ "nonoguchi": {
+  "spec": {
+   "height": 0.98,
+   "skin": "#f0caa8",
+   "hair": "#2a241e",
+   "hairStyle": "short",
+   "top": "#d6bc84",
+   "collar": "#f4f0e8",
+   "bottom": "#6a5038",
+   "bottomType": "trousers",
+   "shoes": "#2a2018",
+   "glasses": true,
+   "build": 0.82,
+   "face": "thin"
+  },
+  "desc": "a thin Japanese man in his 40s with short dark brown hair and round glasses, beige knit cardigan over a white collared shirt, brown trousers, dark shoes, gentle tired face",
+  "acts": [
+   "stand",
+   "walk",
+   "sit",
+   "write",
+   "shock",
+   "hold",
+   "crouch"
+  ]
+ },
+ "hidaka": {
+  "spec": {
+   "height": 1.02,
+   "skin": "#e8b894",
+   "hair": "#141218",
+   "hairStyle": "slick",
+   "top": "#26304a",
+   "bottom": "#4a4a52",
+   "bottomType": "trousers",
+   "shoes": "#141414",
+   "build": 1.05,
+   "face": "square"
+  },
+  "desc": "a confident Japanese man in his 40s with slicked-back black hair and a square jaw, dark navy sweater, gray trousers, black shoes",
+  "acts": [
+   "stand",
+   "smoke",
+   "think",
+   "dead"
+  ]
+ },
+ "kaga": {
+  "spec": {
+   "height": 1.08,
+   "skin": "#e2b08c",
+   "hair": "#101014",
+   "hairStyle": "short",
+   "top": "#f0f0f0",
+   "tie": "#8a1c1c",
+   "coat": "#24252c",
+   "bottom": "#24252c",
+   "bottomType": "trousers",
+   "shoes": "#101010",
+   "face": "long"
+  },
+  "desc": "a tall Japanese police detective in his 30s with short black hair and sharp eyes, long dark charcoal coat over a white shirt and a dark red tie, black trousers, black shoes",
+  "acts": [
+   "stand",
+   "hold",
+   "crouch",
+   "sit",
+   "think"
+  ]
+ },
+ "rie": {
+  "spec": {
+   "height": 0.9,
+   "skin": "#f6d4bc",
+   "hair": "#6a4630",
+   "hairStyle": "bob",
+   "top": "#ecc0c6",
+   "bottom": "#ecc0c6",
+   "bottomType": "dress",
+   "shoes": "#a05050",
+   "build": 0.85,
+   "face": "soft"
+  },
+  "desc": "a young Japanese woman with a short brown bob haircut and a gentle face, light pink knee-length dress, red shoes",
+  "acts": [
+   "stand",
+   "walk",
+   "shock",
+   "hold"
+  ]
+ },
+ "miyako": {
+  "spec": {
+   "height": 0.93,
+   "skin": "#f0d0b8",
+   "hair": "#0e0c12",
+   "hairStyle": "long",
+   "top": "#202024",
+   "bottom": "#202024",
+   "bottomType": "longskirt",
+   "shoes": "#101010",
+   "build": 0.85,
+   "face": "sharp"
+  },
+  "desc": "a tense Japanese woman in her 30s with long straight black hair, plain all-black long dress, black shoes",
+  "acts": [
+   "stand"
+  ]
+ },
+ "oshima": {
+  "spec": {
+   "height": 0.97,
+   "skin": "#ecc29c",
+   "hair": "#3a2a20",
+   "hairStyle": "messy",
+   "top": "#5a7a4a",
+   "collar": "#f0ece0",
+   "bottom": "#3a3a40",
+   "bottomType": "trousers",
+   "shoes": "#3a2a1a",
+   "build": 1.2,
+   "face": "round"
+  },
+  "desc": "a plump Japanese book editor in his 30s with messy brown hair and a round face, olive green jacket over a white shirt, gray trousers",
+  "acts": [
+   "stand"
+  ]
+ },
+ "hatsumi": {
+  "spec": {
+   "height": 0.9,
+   "skin": "#f4d2b8",
+   "hair": "#3a2418",
+   "hairStyle": "bun",
+   "top": "#e8d890",
+   "bottom": "#e8d890",
+   "bottomType": "longskirt",
+   "shoes": "#704830",
+   "build": 0.85,
+   "face": "soft"
+  },
+  "desc": "a gentle Japanese woman in her 30s with brown hair tied in a bun, pale yellow long dress",
+  "acts": [
+   "stand",
+   "walk"
+  ]
+ },
+ "nono_kid": {
+  "spec": {
+   "height": 0.8,
+   "skin": "#f0caa8",
+   "hair": "#2a241e",
+   "hairStyle": "short",
+   "top": "#18181e",
+   "bottom": "#18181e",
+   "bottomType": "trousers",
+   "shoes": "#101010",
+   "glasses": true,
+   "build": 0.8,
+   "face": "thin"
+  },
+  "desc": "a skinny 13-year-old Japanese boy with glasses and short hair, black gakuran school uniform, timid",
+  "acts": [
+   "stand",
+   "down"
+  ]
+ },
+ "hidaka_kid": {
+  "spec": {
+   "height": 0.84,
+   "skin": "#e8b894",
+   "hair": "#141218",
+   "hairStyle": "short",
+   "top": "#18181e",
+   "bottom": "#18181e",
+   "bottomType": "trousers",
+   "shoes": "#101010",
+   "face": "oval"
+  },
+  "desc": "a 13-year-old Japanese boy with neat short black hair, black gakuran school uniform, confident and kind",
+  "acts": [
+   "stand",
+   "walk"
+  ]
+ },
+ "fujio": {
+  "spec": {
+   "height": 0.9,
+   "skin": "#dcae88",
+   "hair": "#141218",
+   "hairStyle": "messy",
+   "top": "#18181e",
+   "bottom": "#18181e",
+   "bottomType": "trousers",
+   "shoes": "#101010",
+   "build": 1.3,
+   "face": "heavy"
+  },
+  "desc": "a big tough 14-year-old Japanese boy with messy black hair, black gakuran school uniform, mean bully face",
+  "acts": [
+   "stand"
+  ]
+ }
+}

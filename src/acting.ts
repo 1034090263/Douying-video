@@ -80,6 +80,23 @@ export const poseBody = (pose: string, k: number): Body => {
       const settle: Body = {...hitBack, lean: -7, chest: -5, head: -10};
       return k < 5 ? mixBody(STAND, hitBack, k / 5) : mixBody(hitBack, settle, clamp01((k - 5) / 20));
     }
+    case 'sit':
+      return {lean: 2, head: 0, leg_near: L(86, 88), leg_far: L(82, 86), arm: L(28, 50), arm_far: L(24, 50)};
+    case 'write':
+      return {lean: 10, chest: 6, head: 16, leg_near: L(86, 88), leg_far: L(82, 86), arm: L(58, 40), arm_far: L(50, 50)};
+    case 'smoke':
+      return {...STAND, arm: L(42, 128), head: -3};
+    case 'crouch':
+      return {lean: 28, chest: 6, head: 18, leg_near: L(78, 150), leg_far: L(55, 140), arm: L(40, 20), arm_far: L(20, 30)};
+    case 'think':
+      return {...STAND, head: 10, arm: L(30, 132), arm_far: L(20, 70)};
+    case 'point':
+      return {...STAND, lean: 3, arm: L(86, 0)};
+    case 'hold':
+      return {...STAND, lean: 4, head: 12, arm: L(52, 30), arm_far: L(48, 30)};
+    case 'look':
+      return {...STAND, head: -6};
+    case 'dead':
     case 'fall':
       return {lean: -4, chest: -6, head: -25, leg_near: L(28, 45), leg_far: L(8, 30), arm: L(130, 40), arm_far: L(100, 35), face: 'shock'};
     default:
@@ -106,7 +123,7 @@ const blinkAt = (frame: number, seed: number) => {
 export type ActorPose = {pose: string; prevPose: string; poseStart: number; walking: boolean};
 
 /** 当前帧的身体：上一个姿势 → 当前姿势带回弹过渡；走路叠加步态；站着叠加呼吸；自动眨眼 */
-export const actorBody = (st: ActorPose, frame: number, seed: number): {body: Body; lift: number} => {
+export const actorBody = (st: ActorPose, frame: number, seed: number, still = false): {body: Body; lift: number} => {
   const k = frame - st.poseStart;
   const cur = poseBody(st.pose, k);
   const prev = poseBody(st.prevPose, 999);
@@ -119,7 +136,7 @@ export const actorBody = (st: ActorPose, frame: number, seed: number): {body: Bo
     const keepArm = st.pose === 'raise' || st.pose === 'strike';
     body = {...w.body, head: (w.body.head ?? 0) + (st.pose === 'down' ? 20 : 0), arm: keepArm ? body.arm : w.body.arm, face: body.face};
     lift = w.lift;
-  } else {
+  } else if (!still) {
     body = idle(body, frame, seed);
   }
   if (!body.face && blinkAt(frame, seed)) body = {...body, face: 'blink'};
