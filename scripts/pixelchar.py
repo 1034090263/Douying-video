@@ -28,7 +28,7 @@ PROMPT_LIE = PROMPT.replace("strict side view facing right", "lying motionless o
 
 # 动作 → 各帧草稿参数
 FRAMES = {
-    "stand": [{"pose": "stand"}, {"pose": "stand", "k": 99, "breath": 1}],
+    "stand": [{"pose": "stand"}],  # 只要一张：两张分别重画的站姿来回切会抖
     "walk": [{"pose": "walk", "phase": i * 1.0472} for i in range(6)],
     "sit": [{"pose": "sit"}],
     "write": [{"pose": "write"}, {"pose": "write", "nudge": 1}],
@@ -97,7 +97,18 @@ def main():
             if act == "dead":
                 ys, xs = np.where(arr[..., 3] > 0)
                 ax, ay = float(xs.mean()), float(ys.max())
-            meta[act] = {"frames": names, "keys": list(range(len(names))), "w": N, "h": N, "ax": ax, "ay": ay, "unit": 100 * spec["height"], "loop": act in ("walk", "stand", "write", "smoke")}
+            meta[act] = {"frames": names, "keys": list(range(len(names))), "w": N, "h": N, "ax": ax, "ay": ay, "unit": 100 * spec["height"], "loop": act == "walk"}  # 只有走路循环，其他动作播完停住
+        # 模型重画时人物往往比草稿大：按重画后的实际轮廓量身高（unit）和脚底（ay）
+        def bbox(act, i=0):
+            a = np.asarray(Image.open(out / act / meta[act]["frames"][i]))[..., 3] > 0
+            ys, xs = np.where(a)
+            return ys.min(), ys.max()
+        if "stand" in meta:
+            t, b = bbox("stand")
+            for act, v in meta.items():
+                v["unit"] = float(b - t + 1)
+                if act != "dead":
+                    v["ay"] = float(bbox(act)[1])
         (out / "seq.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
         print(f"{cid}: {list(meta)}", flush=True)
 

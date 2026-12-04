@@ -397,7 +397,8 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
 
   // ---------- 镜头：基础运动 → 剧情镜头（可硬切、可锁定人物部位按构图摆放、可倾斜）→ 重音 → 手持
   const cam = (d.camera ?? {from: [1.1, 40, 0], to: [1.0, -40, 0]}) as {from: number[]; to: number[]};
-  const t = interpolate(frame, [0, dur], [0, 1], {...clamp, easing: ease});
+  // 像素风：镜头不做慢推慢移（4px 网格上只能一格格跳、缩放会让像素闪），整段固定，剧情镜头改为硬切
+  const t = PIXEL ? 0 : interpolate(frame, [0, dur], [0, 1], {...clamp, easing: ease});
   let sc = cam.from[0] + (cam.to[0] - cam.from[0]) * t;
   let cx = cam.from[1] + (cam.to[1] - cam.from[1]) * t;
   let cy = cam.from[2] + (cam.to[2] - cam.from[2]) * t;
@@ -418,7 +419,7 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
     } else {
       target = [...(k.to ?? [sc, cx, cy]), k.to?.[3] ?? cr];
     }
-    const p = k.cut ? 1 : interpolate(frame, [k.at, k.at + (k.dur ?? 18)], [0, 1], {...clamp, easing: ease});
+    const p = k.cut || PIXEL ? 1 : interpolate(frame, [k.at, k.at + (k.dur ?? 18)], [0, 1], {...clamp, easing: ease});
     sc += (target[0] - sc) * p;
     cx += (target[1] - cx) * p;
     cy += (target[2] - cy) * p;
@@ -437,9 +438,10 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
   }
   // 心跳：镜头随心跳一胀一缩，四周泛红
   const pulse = d.pulse ? heartK(frame, cueFrame(scene, d.pulse.from, 0), cueFrame(scene, d.pulse.to, dur)) : 0;
-  sc *= 1 + hitK * 0.07 + beatPulse(gf) * 0.006 + pulse * 0.025;
-  cx += noise(frame, 1.3) * 5 + shake;
-  cy += noise(frame, 4.1) * 3.5;
+  // 像素风不加手持晃动和鼓点缩放：对齐 4px 网格后会变成整格跳动，人物看起来在抖
+  sc *= 1 + hitK * 0.07 + (PIXEL ? 0 : beatPulse(gf) * 0.006) + pulse * 0.025;
+  cx += (PIXEL ? 0 : noise(frame, 1.3) * 5) + shake;
+  cy += PIXEL ? 0 : noise(frame, 4.1) * 3.5;
   if (PIXEL) {
     cx = snap(cx);
     cy = snap(cy);
@@ -622,18 +624,23 @@ export const PuppetScene: React.FC<{scene: SceneData}> = ({scene}) => {
         const [sx, sy] = st ? toScreen(partPos(st, q.part ?? 'head')) : toScreen([q.x ?? 540, q.y ?? 900]);
         return <MarkView key={i} k={frame - a0} sx={sx} sy={sy} r={q.r ?? 90} text={q.text} />;
       })}
-      {/* 人物第一次出场：名牌 + 人物关系 */}
-      {actors.map((ac, i) => {
-        if (!ac.intro) return null;
-        const a0 = ac.intro.cue ? cueFrame(scene, ac.intro.cue, 0) : Math.max(0, ac.enter ? cueFrame(scene, ac.enter, 0) : 6);
-        const k = frame - a0;
-        const len = ac.intro.dur ?? 100;
-        if (k < 0 || k > len) return null;
-        const st = whoState(ac.who);
-        if (!st) return null;
-        const [hx, hy] = toScreen(partPos(st, 'head'));
-        return <IntroTag key={i} k={k} left={len - k} hx={hx} hy={hy} name={ac.intro.name} role={ac.intro.role} />;
-      })}
+      {/* 人物第一次出场：名牌 + 人物关系（同时出现的几个名牌往上叠，互不遮挡） */}
+      {(() => {
+        const live = actors
+          .map((ac) => {
+            if (!ac.intro) return null;
+            const a0 = ac.intro.cue ? cueFrame(scene, ac.intro.cue, 0) : Math.max(0, ac.enter ? cueFrame(scene, ac.enter, 0) : 6);
+            const len = ac.intro.dur ?? 90;
+            const k = frame - a0;
+            const st = whoState(ac.who);
+            if (k < 0 || k > len || !st) return null;
+            const [hx, hy] = toScreen(partPos(st, 'head'));
+            return {ac, k, len, hx, hy, hs: st.h * sc, a0};
+          })
+          .filter(Boolean) as {ac: Actor; k: number; len: number; hx: number; hy: number; hs: number; a0: number}[];
+        live.sort((p, q) => p.a0 - q.a0);
+        return live.map((t, slot) => <IntroTag key={t.ac.who} k={t.k} left={t.len - t.k} hx={t.hx} hy={t.hy} hs={t.hs} slot={slot} name={t.ac.intro!.name} role={t.ac.intro!.role} />);
+      })()}
       {/* 叙事视角：野野口的手记（暖、稿纸）/ 加贺的记录（冷） */}
       {d.mode && <ModeTag mode={d.mode} />}
       {d.vhs && <Vhs />}
@@ -718,18 +725,31 @@ const MarkView: React.FC<{k: number; sx: number; sy: number; r: number; text?: s
   );
 };
 
-/** 人物名牌：头顶上方，名字大字 + 关系小字，引线指向人物 */
-const IntroTag: React.FC<{k: number; left: number; hx: number; hy: number; name: string; role: string}> = ({k, left, hx, hy, name, role}) => {
+/** 人物名牌：默认放在头顶上方（留出空隙，不挡人）；头顶放不下才放到身体旁边。slot = 同时出现的第几个，往上叠 */
+const IntroTag: React.FC<{k: number; left: number; hx: number; hy: number; hs: number; slot: number; name: string; role: string}> = ({k, left, hx, hy, hs, slot, name, role}) => {
   const on = k >= 2 && left > 2;
   if (!on) return null;
   const typed = Math.min(role.length, Math.floor((k - 2) / 1.5));
   const W = Math.max(name.length * 62, role.length * 35) + 80;
-  const bx = snap(Math.max(30, Math.min(1080 - W - 30, hx - W / 2)));
-  const by = snap(Math.max(400, hy - 240));
+  const BH = 150;
+  const headTop = hy - hs * 0.13;
+  let by = headTop - 40 - BH - slot * (BH + 20);
+  let bx = Math.max(30, Math.min(1080 - W - 30, hx - W / 2));
+  if (by < 400) {
+    // 头顶放不下：放身体旁边空间大的一侧
+    const half = hs * 0.24 + 24;
+    bx = 1080 - (hx + half) >= hx - half ? Math.min(1080 - W - 30, hx + half) : Math.max(30, hx - half - W);
+    by = Math.max(400, hy - BH / 2 + slot * (BH + 20));
+  }
+  bx = snap(bx);
+  by = snap(by);
+  const above = by + BH <= headTop;
+  const lx = above ? Math.min(Math.max(hx, bx + 16), bx + W - 16) : bx < hx ? bx + W : bx;
+  const ly = above ? by + BH + 8 : by + BH / 2;
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <line x1={hx} y1={snap(hy - 50)} x2={snap(Math.min(Math.max(hx, bx + 20), bx + W - 20))} y2={by + 150} stroke="#fff" strokeWidth={PX} />
+        <line x1={lx} y1={ly} x2={hx} y2={above ? headTop - 8 : hy} stroke="#fff" strokeWidth={PX} />
       </svg>
       <div style={{position: 'absolute', left: bx, top: by, width: W, padding: '12px 24px', background: 'rgba(12,10,18,0.92)', border: `${PX}px solid #f2ece0`, boxShadow: `${PX * 2}px ${PX * 2}px 0 #000`, fontFamily: PXT}}>
         <div style={{fontSize: 60, color: '#ffe9a8', lineHeight: 1.2, whiteSpace: 'nowrap'}}>{name}</div>
